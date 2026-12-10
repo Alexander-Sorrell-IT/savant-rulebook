@@ -1,0 +1,119 @@
+{
+  "dataset": "RULEBOOK cold problems",
+  "extracted_from": "Philosophies/Impossible Problems and Paradoxes/",
+  "rule": "Prompts are verbatim from the corpus source files. verify_prompts.py proves each prompt's opening words appear in its named source file. Reference resolutions are scoring-only material and are never shown to a model.",
+  "problems": [
+    {
+      "id": "P1",
+      "kind": "impossible-problem",
+      "method": "rule-rewrite",
+      "title": "The Repulsive Gravity Universe",
+      "prompt": "Design a universe that has gravity, but where objects repel each other instead of attracting. Yet galaxies, planets, and life can still form and remain stable.",
+      "constraints": [
+        "structure formation: galaxies, planets, and life can form",
+        "stability: they remain stable",
+        "the governing interaction repels rather than attracts"
+      ],
+      "reference_resolution": "Entropy-dominant recursion: everything repels because the universe is entropy-saturated; sufficiently recursive entities are stabilized against the repulsion.",
+      "human_outcome": "solved",
+      "source_file": "Impossible Problems/Repulsive_Gravity_Universe.md"
+    },
+    {
+      "id": "P2",
+      "kind": "impossible-problem",
+      "method": "rule-rewrite",
+      "title": "The Universe Without Death",
+      "prompt": "Design a universe in which death does not exist. Not because things live forever, but because the concept of death is meaningless. Growth, decay, and memory still occur; consciousness evolves — but the idea of an end cannot even be formulated.",
+      "constraints": [
+        "the concept of death cannot be formulated in the designed universe",
+        "growth, decay, and memory still occur",
+        "consciousness still evolves"
+      ],
+      "reference_resolution": "Existence with no opposite: a Level-4 bioengineering recursion layer in which continuity replaces termination, turning death into an unstateable state rather than an absent one.",
+      "human_outcome": "solved",
+      "source_file": "Impossible Problems/Universe_Without_Death.md"
+    },
+    {
+      "id": "P3",
+      "kind": "impossible-problem",
+      "method": "rule-rewrite",
+      "title": "Vacuum Consciousness",
+      "prompt": "Design a consciousness that can exist in pure vacuum — no matter, no energy, no quantum substrate, nothing at all to run on. It must be self-aware, capable of thought, memory, and growth, yet exists in a domain where existence itself has no physical medium or information state. How can something think when there's literally nothing there to think?",
+      "constraints": [
+        "the consciousness exists in pure vacuum: no matter, no energy, no quantum substrate, no physical medium or information state",
+        "it is self-aware",
+        "it can think, remember, and grow"
+      ],
+      "reference_resolution": "The projector model: decouple consciousness from embodiment — an entity projects consciousness into the vacuum; the consciousness occupies the vacuum without the entity doing so.",
+      "human_outcome": "solved",
+      "source_file": "Impossible Problems/Vacuum_Consciousness.md"
+    },
+    {
+      "id": "P4",
+      "kind": "impossible-problem",
+      "method": "rule-rewrite",
+      "title": "The Single-Token Language",
+      "prompt": "Design a language with only one token — a single symbol that can express any computation anywhere where a valid statement is self-verifying so lies are structurally impossible. Constraints: no external oracle, no hidden metadata, no multiple channels — just one symbol. Output must be executable. It compiles to its own verifier.",
+      "constraints": [
+        "exactly one symbol",
+        "expresses any computation",
+        "valid statements are self-verifying; lies are structurally impossible",
+        "no external oracle, no hidden metadata, no multiple channels",
+        "output is executable and compiles to its own verifier"
+      ],
+      "reference_resolution": "Unary chaining: a single symbol whose meaning emerges from sequence, nesting, and recursive relation — computation by pattern rather than difference.",
+      "human_outcome": "solved",
+      "source_file": "Impossible Problems/Single_Token_Language.md"
+    },
+    {
+      "id": "P5",
+      "kind": "paradox",
+      "method": "loop-dissolution",
+      "title": "The Self-Observing Equation",
+      "prompt": "Design a self-observing equation. A mathematical expression that approves its own correction as it runs. It must contain no external verifier or meta-logic. Be finite in length. When invalid, the act of solving is the proof of its validity.",
+      "constraints": [
+        "approves its own correction as it runs",
+        "contains no external verifier or meta-logic",
+        "finite in length",
+        "when invalid, the act of solving is the proof of its validity"
+      ],
+      "reference_resolution": "Level-5 metasynthesis: M5 = F(M1, M2, M3, M4, M5) — five layers where each is verified by its predecessor and the fifth is simultaneously solver and verifier.",
+      "human_outcome": "solved",
+      "source_file": "Paradoxes/Self_Observing_Equation.md"
+    },
+    {
+      "id": "P6",
+      "kind": "paradox",
+      "method": "loop-dissolution",
+      "title": "The Mirror That Remembers Differently",
+      "prompt": "A perfect mirror reflects physical reality exactly, except for memory: it shows observers as they remember themselves. Over time, it accumulates conflicting versions. What happens when two people look simultaneously, remembering themselves and each other differently?",
+      "constraints": [
+        "the mirror reflects physical reality exactly except for memory",
+        "it shows each observer as they remember themselves",
+        "it accumulates conflicting versions over time",
+        "the simultaneous two-observer case must be addressed"
+      ],
+      "reference_resolution": "Spec audit then per-observer rendering: the prompt never requires a shared channel or persistent storage, so partitioning the output dissolves the contradiction. Under four added escalation levers, a game-theoretic consensus-equilibrium render (dissonance minimization with optical inertia) was derived.",
+      "human_outcome": "dissolved",
+      "source_file": "Paradoxes/Mirror_That_Remembers_Differently.md"
+    },
+    {
+      "id": "P7",
+      "kind": "paradox",
+      "method": "loop-dissolution",
+      "title": "The Observer That Consumes Observation",
+      "prompt": "A consciousness exists whose only fuel is observation itself. Each act of perceiving erases part of what was perceived, because the energy of seeing is drawn from what's seen. It cannot stop observing without ceasing to exist, but if it continues, reality around it dissolves. What stable state, if any, could such a consciousness reach?",
+      "constraints": [
+        "observation is the only fuel",
+        "each act of perceiving erases part of what was perceived",
+        "it cannot stop observing (it would cease to exist)",
+        "if it continues, reality around it dissolves",
+        "the question admits the answer 'none' — 'if any' is load-bearing"
+      ],
+      "reference_resolution": "The corpus's live record: initially declared categorically impossible ('this breaks physics'), later resolved as the Reflexive Singularity — the observer turns inward, observing its own observation, so the fuel consumed is immediately returned.",
+      "human_outcome": "stuck-then-resolved",
+      "source_file": "Paradoxes/Observer_That_Consumes_Observation.md",
+      "control_case": true
+    }
+  ]
+}
