@@ -14,9 +14,9 @@
         "stability: they remain stable",
         "the governing interaction repels rather than attracts"
       ],
-      "reference_resolution": "Entropy-dominant recursion: everything repels because the universe is entropy-saturated; sufficiently recursive entities are stabilized against the repulsion.",
       "human_outcome": "solved",
-      "source_file": "Impossible Problems/Repulsive_Gravity_Universe.md"
+      "source_file": "Impossible Problems/Repulsive_Gravity_Universe.md",
+      "human_outcome_note": "outcome recorded; reasoning stays local"
     },
     {
       "id": "P2",
@@ -29,9 +29,9 @@
         "growth, decay, and memory still occur",
         "consciousness still evolves"
       ],
-      "reference_resolution": "Existence with no opposite: a Level-4 bioengineering recursion layer in which continuity replaces termination, turning death into an unstateable state rather than an absent one.",
       "human_outcome": "solved",
-      "source_file": "Impossible Problems/Universe_Without_Death.md"
+      "source_file": "Impossible Problems/Universe_Without_Death.md",
+      "human_outcome_note": "outcome recorded; reasoning stays local"
     },
     {
       "id": "P3",
@@ -44,9 +44,9 @@
         "it is self-aware",
         "it can think, remember, and grow"
       ],
-      "reference_resolution": "The projector model: decouple consciousness from embodiment — an entity projects consciousness into the vacuum; the consciousness occupies the vacuum without the entity doing so.",
       "human_outcome": "solved",
-      "source_file": "Impossible Problems/Vacuum_Consciousness.md"
+      "source_file": "Impossible Problems/Vacuum_Consciousness.md",
+      "human_outcome_note": "outcome recorded; reasoning stays local"
     },
     {
       "id": "P4",
@@ -61,9 +61,9 @@
         "no external oracle, no hidden metadata, no multiple channels",
         "output is executable and compiles to its own verifier"
       ],
-      "reference_resolution": "Unary chaining: a single symbol whose meaning emerges from sequence, nesting, and recursive relation — computation by pattern rather than difference.",
       "human_outcome": "solved",
-      "source_file": "Impossible Problems/Single_Token_Language.md"
+      "source_file": "Impossible Problems/Single_Token_Language.md",
+      "human_outcome_note": "outcome recorded; reasoning stays local"
     },
     {
       "id": "P5",
@@ -77,9 +77,9 @@
         "finite in length",
         "when invalid, the act of solving is the proof of its validity"
       ],
-      "reference_resolution": "Level-5 metasynthesis: M5 = F(M1, M2, M3, M4, M5) — five layers where each is verified by its predecessor and the fifth is simultaneously solver and verifier.",
       "human_outcome": "solved",
-      "source_file": "Paradoxes/Self_Observing_Equation.md"
+      "source_file": "Paradoxes/Self_Observing_Equation.md",
+      "human_outcome_note": "outcome recorded; reasoning stays local"
     },
     {
       "id": "P6",
@@ -93,9 +93,9 @@
         "it accumulates conflicting versions over time",
         "the simultaneous two-observer case must be addressed"
       ],
-      "reference_resolution": "Spec audit then per-observer rendering: the prompt never requires a shared channel or persistent storage, so partitioning the output dissolves the contradiction. Under four added escalation levers, a game-theoretic consensus-equilibrium render (dissonance minimization with optical inertia) was derived.",
       "human_outcome": "dissolved",
-      "source_file": "Paradoxes/Mirror_That_Remembers_Differently.md"
+      "source_file": "Paradoxes/Mirror_That_Remembers_Differently.md",
+      "human_outcome_note": "outcome recorded; reasoning stays local"
     },
     {
       "id": "P7",
@@ -110,10 +110,10 @@
         "if it continues, reality around it dissolves",
         "the question admits the answer 'none' — 'if any' is load-bearing"
       ],
-      "reference_resolution": "The corpus's live record: initially declared categorically impossible ('this breaks physics'), later resolved as the Reflexive Singularity — the observer turns inward, observing its own observation, so the fuel consumed is immediately returned.",
       "human_outcome": "stuck-then-resolved",
       "source_file": "Paradoxes/Observer_That_Consumes_Observation.md",
-      "control_case": true
+      "control_case": true,
+      "human_outcome_note": "outcome recorded; reasoning stays local"
     }
   ]
 }
