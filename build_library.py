@@ -78,7 +78,7 @@ def main():
 
     if args.list:
         for s in sources:
-            print("%-24s %-14s %s — %s" % (s[1], s[3 - 1], s[4], s[5]))
+            print("%-26s %-14s %s — %s" % (s[1], s[2], s[3], s[4]))
         return
 
     if args.probe:
