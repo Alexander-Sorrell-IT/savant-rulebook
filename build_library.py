@@ -15,6 +15,7 @@ narrow = physics, mathematics, philosophy.
 
 import argparse
 import json
+import re
 import sys
 import urllib.request
 import urllib.error
@@ -63,6 +64,32 @@ def estimate_tokens(text):
     return max(1, len(text) // 4)
 
 
+PG_HEADER = re.compile(r"\*\*\*\s*START OF (THIS|THE) PROJECT GUTENBERG EBOOK.*?\*\*\*", re.S | re.I)
+PG_FOOTER = re.compile(r"\*\*\*\s*END OF (THIS|THE) PROJECT GUTENBERG EBOOK.*", re.S | re.I)
+PG_LEGAL = re.compile(r"(?s)License[^\n]*\n.*?(?:\{2,}|Project Gutenberg-tm\.)", re.I)
+
+
+def strip_gutenberg(text):
+    """Keep only the text between the START and END Project Gutenberg markers."""
+    m = PG_HEADER.search(text)
+    if m:
+        text = text[m.end():]
+    m = PG_FOOTER.search(text)
+    if m:
+        text = text[:m.start()]
+    return text.strip()
+
+
+def fetch_with_retry(gid, attempts=3):
+    last = None
+    for i in range(attempts):
+        try:
+            return fetch(gid)
+        except Exception as e:
+            last = e
+    raise last
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--budget", type=int, default=3_000_000)
@@ -98,7 +125,7 @@ def main():
     fetched, skipped, spent = [], [], 0
     for gid, slug, domain, title, author in sources:
         try:
-            text = fetch(gid)
+            text = strip_gutenberg(fetch_with_retry(gid))
         except Exception as e:
             skipped.append({"slug": slug, "reason": "fetch-failed", "error": str(e)[:200]})
             continue

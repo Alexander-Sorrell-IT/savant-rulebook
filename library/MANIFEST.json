@@ -1,0 +1,230 @@
+{
+  "generated_utc": "2026-12-11T01:56:34.585823",
+  "scope": "full",
+  "budget_est_tokens": 3000000,
+  "token_count_method": "chars/4 estimate, conservative; authoritative count is usage.prompt_tokens from SubQ on the first live call",
+  "total_est_tokens": 2805295,
+  "sources": [
+    {
+      "slug": "newton-principia-motte",
+      "gutenberg_id": 28233,
+      "domain": "physics",
+      "title": "Mathematical Principles of Natural Philosophy (Motte trans.)",
+      "author": "Isaac Newton",
+      "license": "Public domain (Project Gutenberg)",
+      "url": "https://www.gutenberg.org/cache/epub/28233/pg28233.txt",
+      "chars": 823646,
+      "est_tokens": 205911
+    },
+    {
+      "slug": "einstein-relativity",
+      "gutenberg_id": 30155,
+      "domain": "physics",
+      "title": "Relativity: The Special and General Theory",
+      "author": "Albert Einstein",
+      "license": "Public domain (Project Gutenberg)",
+      "url": "https://www.gutenberg.org/cache/epub/30155/pg30155.txt",
+      "chars": 189346,
+      "est_tokens": 47336
+    },
+    {
+      "slug": "maxwell-treatise-v1",
+      "gutenberg_id": 44932,
+      "domain": "physics",
+      "title": "A Treatise on Electricity and Magnetism, Vol. 1",
+      "author": "James Clerk Maxwell",
+      "license": "Public domain (Project Gutenberg)",
+      "url": "https://www.gutenberg.org/cache/epub/44932/pg44932.txt",
+      "chars": 47273,
+      "est_tokens": 11818
+    },
+    {
+      "slug": "kant-pure-reason",
+      "gutenberg_id": 4280,
+      "domain": "philosophy",
+      "title": "Critique of Pure Reason (Meiklejohn trans.)",
+      "author": "Immanuel Kant",
+      "license": "Public domain (Project Gutenberg)",
+      "url": "https://www.gutenberg.org/cache/epub/4280/pg4280.txt",
+      "chars": 1290827,
+      "est_tokens": 322706
+    },
+    {
+      "slug": "hume-enquiry",
+      "gutenberg_id": 9660,
+      "domain": "philosophy",
+      "title": "An Enquiry Concerning Human Understanding",
+      "author": "David Hume",
+      "license": "Public domain (Project Gutenberg)",
+      "url": "https://www.gutenberg.org/cache/epub/9660/pg9660.txt",
+      "chars": 166818,
+      "est_tokens": 41704
+    },
+    {
+      "slug": "spinoza-ethics",
+      "gutenberg_id": 3809,
+      "domain": "philosophy",
+      "title": "Ethics (Elwes trans.)",
+      "author": "Benedict de Spinoza",
+      "license": "Public domain (Project Gutenberg)",
+      "url": "https://www.gutenberg.org/cache/epub/3809/pg3809.txt",
+      "chars": 247563,
+      "est_tokens": 61890
+    },
+    {
+      "slug": "aurelius-meditations",
+      "gutenberg_id": 2680,
+      "domain": "philosophy",
+      "title": "Meditations (Long trans.)",
+      "author": "Marcus Aurelius",
+      "license": "Public domain (Project Gutenberg)",
+      "url": "https://www.gutenberg.org/cache/epub/2680/pg2680.txt",
+      "chars": 405045,
+      "est_tokens": 101261
+    },
+    {
+      "slug": "nietzsche-bge",
+      "gutenberg_id": 4363,
+      "domain": "philosophy",
+      "title": "Beyond Good and Evil (Zimmern trans.)",
+      "author": "Friedrich Nietzsche",
+      "license": "Public domain (Project Gutenberg)",
+      "url": "https://www.gutenberg.org/cache/epub/4363/pg4363.txt",
+      "chars": 388871,
+      "est_tokens": 97217
+    },
+    {
+      "slug": "nietzsche-zarathustra",
+      "gutenberg_id": 1998,
+      "domain": "philosophy",
+      "title": "Thus Spake Zarathustra (Common trans.)",
+      "author": "Friedrich Nietzsche",
+      "license": "Public domain (Project Gutenberg)",
+      "url": "https://www.gutenberg.org/cache/epub/1998/pg1998.txt",
+      "chars": 652901,
+      "est_tokens": 163225
+    },
+    {
+      "slug": "lao-tzu-tao-te-ching",
+      "gutenberg_id": 216,
+      "domain": "philosophy",
+      "title": "Tao Te Ching (Legge trans.)",
+      "author": "Lao Tzu",
+      "license": "Public domain (Project Gutenberg)",
+      "url": "https://www.gutenberg.org/cache/epub/216/pg216.txt",
+      "chars": 60585,
+      "est_tokens": 15146
+    },
+    {
+      "slug": "darwin-origin",
+      "gutenberg_id": 1228,
+      "domain": "biology",
+      "title": "On the Origin of Species",
+      "author": "Charles Darwin",
+      "license": "Public domain (Project Gutenberg)",
+      "url": "https://www.gutenberg.org/cache/epub/1228/pg1228.txt",
+      "chars": 949181,
+      "est_tokens": 237295
+    },
+    {
+      "slug": "darwin-descent",
+      "gutenberg_id": 2009,
+      "domain": "biology",
+      "title": "The Descent of Man",
+      "author": "Charles Darwin",
+      "license": "Public domain (Project Gutenberg)",
+      "url": "https://www.gutenberg.org/cache/epub/2009/pg2009.txt",
+      "chars": 1278660,
+      "est_tokens": 319665
+    },
+    {
+      "slug": "babbage-economy",
+      "gutenberg_id": 276,
+      "domain": "computation",
+      "title": "On the Economy of Machinery and Manufactures",
+      "author": "Charles Babbage",
+      "license": "Public domain (Project Gutenberg)",
+      "url": "https://www.gutenberg.org/cache/epub/276/pg276.txt",
+      "chars": 360,
+      "est_tokens": 90
+    },
+    {
+      "slug": "mach-mechanics-hist",
+      "gutenberg_id": 2610,
+      "domain": "physics",
+      "title": "The Science of Mechanics: A Critical and Historical Account",
+      "author": "Ernst Mach",
+      "license": "Public domain (Project Gutenberg)",
+      "url": "https://www.gutenberg.org/cache/epub/2610/pg2610.txt",
+      "chars": 1193152,
+      "est_tokens": 298288
+    },
+    {
+      "slug": "boole-laws-of-thought",
+      "gutenberg_id": 36829,
+      "domain": "mathematics",
+      "title": "An Investigation of the Laws of Thought",
+      "author": "George Boole",
+      "license": "Public domain (Project Gutenberg)",
+      "url": "https://www.gutenberg.org/cache/epub/36829/pg36829.txt",
+      "chars": 426975,
+      "est_tokens": 106743
+    },
+    {
+      "slug": "abbott-flatland",
+      "gutenberg_id": 97,
+      "domain": "mathematics",
+      "title": "Flatland: A Romance of Many Dimensions",
+      "author": "Edwin A. Abbott",
+      "license": "Public domain (Project Gutenberg)",
+      "url": "https://www.gutenberg.org/cache/epub/97/pg97.txt",
+      "chars": 197680,
+      "est_tokens": 49420
+    },
+    {
+      "slug": "descartes-discourse",
+      "gutenberg_id": 59,
+      "domain": "philosophy",
+      "title": "Discourse on Method",
+      "author": "Rene Descartes",
+      "license": "Public domain (Project Gutenberg)",
+      "url": "https://www.gutenberg.org/cache/epub/59/pg59.txt",
+      "chars": 130464,
+      "est_tokens": 32616
+    },
+    {
+      "slug": "hobbes-leviathan",
+      "gutenberg_id": 3207,
+      "domain": "philosophy",
+      "title": "Leviathan",
+      "author": "Thomas Hobbes",
+      "license": "Public domain (Project Gutenberg)",
+      "url": "https://www.gutenberg.org/cache/epub/3207/pg3207.txt",
+      "chars": 1235078,
+      "est_tokens": 308769
+    },
+    {
+      "slug": "plato-republic",
+      "gutenberg_id": 1497,
+      "domain": "philosophy",
+      "title": "The Republic (Jowett trans.)",
+      "author": "Plato",
+      "license": "Public domain (Project Gutenberg)",
+      "url": "https://www.gutenberg.org/cache/epub/1497/pg1497.txt",
+      "chars": 1218976,
+      "est_tokens": 304744
+    },
+    {
+      "slug": "sharman-natural-philosophy",
+      "gutenberg_id": 68,
+      "domain": "physics",
+      "title": "An Outline of the History of Philosophy (public domain excerpt)",
+      "author": "various",
+      "license": "Public domain (Project Gutenberg)",
+      "url": "https://www.gutenberg.org/cache/epub/68/pg68.txt",
+      "chars": 317806,
+      "est_tokens": 79451
+    }
+  ],
+  "skipped": []
+}

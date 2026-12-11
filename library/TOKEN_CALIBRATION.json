@@ -1,0 +1,29 @@
+{
+  "measured_utc": "2026-12-10T19:51:35.672864",
+  "model": "subq-savant-1.4",
+  "samples": [
+    {
+      "file": "abbott-flatland.txt",
+      "chars": 20000,
+      "measured_tokens": 4701,
+      "chars_per_token": 4.254
+    },
+    {
+      "file": "aurelius-meditations.txt",
+      "chars": 20000,
+      "measured_tokens": 4881,
+      "chars_per_token": 4.098
+    },
+    {
+      "file": "babbage-economy.txt",
+      "chars": 1309,
+      "measured_tokens": 382,
+      "chars_per_token": 3.427
+    }
+  ],
+  "chars_per_token_measured": 4.146,
+  "chars_per_token_heuristic": 4,
+  "heuristic_error_pct": 3.6,
+  "revised_library_total_est_tokens": 2725539,
+  "note": "positive heuristic_error_pct means chars/4 UNDERcounts this library"
+}
