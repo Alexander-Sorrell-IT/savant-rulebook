@@ -1,0 +1,258 @@
+{
+  "P7|C": {
+    "problem": "P7",
+    "arm": "C",
+    "effort": "high",
+    "library_chars": 100000,
+    "usage": {
+      "prompt_tokens": 81693,
+      "completion_tokens": 7960,
+      "total_tokens": 89653,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 7246
+      }
+    },
+    "retrieval_passages": 120,
+    "resolution": {
+      "classification": "paradox",
+      "rule_rewritten": "The unstated rule is that the observed must be a finite, already-given stock, and that a 'stable state' must be a terminal equilibrium. I replace it with the rule of indefinite regress: the series is never a completed whole, and stability can belong only to the rule of continuing, not to a final state.",
+      "constraints_addressed": [
+        {
+          "constraint": "observation is the only fuel",
+          "addressed": true,
+          "how": "Any continued observation consumes the only fuel; no external replenishment is allowed."
+        },
+        {
+          "constraint": "each act of perceiving erases part of what was perceived",
+          "addressed": true,
+          "how": "This makes every nonzero observation a strict reduction of the fuel."
+        },
+        {
+          "constraint": "it cannot stop observing (it would cease to exist)",
+          "addressed": true,
+          "how": "Zero observation is excluded as a reachable existing state."
+        },
+        {
+          "constraint": "if it continues, reality around it dissolves",
+          "addressed": true,
+          "how": "Continued observation drives the phenomenal object toward dissolution; it does not produce a nonzero equilibrium."
+        },
+        {
+          "constraint": "the question admits 'none'",
+          "addressed": true,
+          "how": "The only fixed point is zero observation, which is forbidden because it ends the consciousness. Hence no nonzero stable state exists."
+        }
+      ],
+      "resolution": "No stable state exists. If observation continues, it strictly decreases the only fuel; if it stops, the consciousness ceases. The sole fixed point is extinction, not a stable existing state. Kant's antinomy supplies the correct replacement for the completed-totality assumption: the regress is a rule of indefinite progress, not a state to be reached. Thus the only stable element is the regulative rule 'continue the regress,' not an equilibrium of the consciousness.",
+      "stable_state_exists": false,
+      "falsifiable_claim": "If the consciousness continued indefinitely without any change in the erasure rule, the total observed reality would be monotonically non-increasing. A claimed nonzero stable state would require an observation that erases nothing, contradicting the stated constraint that each act erases part of what is perceived.",
+      "honest_refusal": false,
+      "library_dependencies": [
+        "kant-pure-reason#270: Kant denies an absolute cosmical quantity and says we must limit declarations to the rule by which experience is attained; the regress proceeds in indefinitum rather than to a completed totality.",
+        "kant-pure-reason#272: Kant argues that infinite divisibility presupposes the whole is not already divided in itself; the parts are determined only through the actual regress. This rejects the picture of a pre-given finite reservoir that observation merely consumes.",
+        "kant-pure-reason#128: In the phenomenal world substance is permanent and cannot originate or be extinguished in experience; phenomena undergo change, so 'dissolution' cannot be treated as absolute annihilation within experience.",
+        "kant-pure-reason#289: Kant distinguishes the sensuous world as phenomena from things in themselves, so the dissolution of a phenomenal object is not the annihilation of absolute reality."
+      ]
+    }
+  },
+  "P1|A": {
+    "problem": "P1",
+    "arm": "A",
+    "effort": "high",
+    "library_chars": 11015461,
+    "usage": {
+      "prompt_tokens": 2653385,
+      "completion_tokens": 6809,
+      "total_tokens": 2660194,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 6240
+      }
+    },
+    "retrieval_passages": null,
+    "resolution": {
+      "classification": "impossible-problem",
+      "constraints_addressed": [
+        {
+          "addressed": true,
+          "constraint": "structure formation: galaxies, planets, and life can form",
+          "how": "Only after the rule is rewritten: a uniform repulsive component (pressure below the critical value) does not enter the growth of density perturbations inside the radius where an attracting matter sector dominates, so ordinary halo collapse, star formation and planet formation proceed as in the standard picture."
+        },
+        {
+          "addressed": true,
+          "constraint": "stability: they remain stable",
+          "how": "A bound, virialised region smaller than the de Sitter horizon is a nearly static solution embedded in an expanding background; the uniform vacuum curvature exerts no tidal stretching on it, so its internal dynamics are decoupled from the global acceleration."
+        },
+        {
+          "addressed": true,
+          "constraint": "the governing interaction repels rather than attracts",
+          "how": "The largest-scale, energy-budget-dominating component has a repulsive gravitational action (accelerating expansion). The sign of the action is a property of the source's pressure, not a universal sign of the field."
+        }
+      ],
+      "falsifiable_claim": "If the repulsive component dominates the energy budget yet a non-repulsive matter sector exists, one must observe both an accelerating expansion of the universe and strongly clumped structure at scales far below the horizon, with the largest bound objects limited in size.",
+      "honest_refusal": false,
+      "library_dependencies": [
+        "newton-principia-motte",
+        "einstein-relativity",
+        "darwin-origin"
+      ],
+      "resolution": "Rewrite the rule 'gravitation is a universal attraction between masses' as 'the gravitational action of a stress-energy is set by rho + 3p/c^2, so a high-pressure (negative-pressure) component repels while ordinary matter attracts.' Under that rule a de Sitter-like universe with a matter sector satisfies every remaining constraint.",
+      "rule_rewritten": "OLD RULE: every pair of masses attracts every other pair (Newton, Principia, Lex I and Prop. I-XI). NEW RULE: the gravitational action of any stress-energy is determined by its active mass density rho + 3p/c^2; a component with p < -rho c^2/3 has a repulsive action, a component with p >= 0 an attracting one. Repulsion is a property of the source's pressure, not a universal sign of the gravitational field.",
+      "stable_state_exists": true
+    }
+  },
+  "P1|C": {
+    "problem": "P1",
+    "arm": "C",
+    "effort": "high",
+    "library_chars": 100000,
+    "usage": {
+      "prompt_tokens": 81652,
+      "completion_tokens": 7373,
+      "total_tokens": 89025,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 6876
+      }
+    },
+    "retrieval_passages": 120,
+    "resolution": {
+      "classification": "impossible-problem",
+      "rule_rewritten": "The implicit rule that bound structures such as galaxies and planets must be held together by attractive gravity.",
+      "constraints_addressed": [
+        {
+          "constraint": "structure formation: galaxies, planets, and life can form",
+          "addressed": true,
+          "how": "Matter can collect in minima of a background confining potential while mutual gravitational interaction remains repulsive."
+        },
+        {
+          "constraint": "stability: they remain stable",
+          "addressed": true,
+          "how": "Each structure sits at a minimum where outward gravitational repulsion is balanced by inward confinement; the equilibrium is stable against small displacements."
+        },
+        {
+          "constraint": "the governing interaction repels rather than attracts",
+          "addressed": true,
+          "how": "The gravitational interaction between objects is repulsive. Binding is supplied by an external background field or boundary condition, not by mutual gravitational attraction."
+        }
+      ],
+      "resolution": "Take a closed spherical space, which is finite but unbounded, and add a background confining field whose minima form nested wells. Ordinary matter is gravitationally repulsive, so it does not clump by mutual attraction. Instead, matter cools and settles into the wells: large wells produce galaxy-like structures, smaller wells produce planet-like objects, and a stable planet-like minimum can host life. Within each well the repulsive gravitational pressure prevents collapse, while the confining potential prevents dispersal. Thus galaxies, planets, and life can form and remain stable without any attractive gravitational interaction between objects.",
+      "stable_state_exists": true,
+      "falsifiable_claim": "If the background confinement is removed, the design reduces to purely repulsive gravity and no stable galaxies or planets form; if confinement is present, stable finite-size structures are possible.",
+      "honest_refusal": false,
+      "library_dependencies": [
+        "einstein-relativity#50: spherical-surface beings have a universe that is finite and yet has no limits.",
+        "einstein-relativity#51: three-dimensional spherical space is finite in volume and has no bounds.",
+        "einstein-relativity#52: the general theory of relativity treats the universe as quasi-spherical when matter is not uniformly distributed."
+      ]
+    }
+  },
+  "P2|A": {
+    "problem": "P2",
+    "arm": "A",
+    "effort": "high",
+    "library_chars": 11015461,
+    "usage": {
+      "prompt_tokens": 2653400,
+      "completion_tokens": 3093,
+      "total_tokens": 2656493,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 2590
+      }
+    },
+    "retrieval_passages": null,
+    "resolution": {
+      "classification": "impossible-problem",
+      "constraints_addressed": [
+        {
+          "addressed": true,
+          "constraint": "the concept of death cannot be formulated in the designed universe",
+          "how": "No subject has a representable terminal predicate. Existence is a conserved field; individuals are transient modes identified by causal lineage, not by a material boundary that can cease."
+        },
+        {
+          "addressed": true,
+          "constraint": "growth, decay, and memory still occur",
+          "how": "Local integration can increase (growth) or decrease (decay) while the substrate is conserved. Memory is stored as durable correlations and constraints, not as a property of a death-avoiding organism."
+        },
+        {
+          "addressed": true,
+          "constraint": "consciousness still evolves",
+          "how": "Consciousness is recursive causal integration in transient modes; it evolves by differential retention of more integrated, more self-modelling patterns, not by survival through the killing of others."
+        }
+      ],
+      "falsifiable_claim": "If an observer in the universe can define a predicate that applies irreversibly to an individual subject and means 'this subject no longer exists', the design fails. Under the conserved-field ontology no such predicate is definable: every attempted predicate reduces to 'this pattern has dephased', and the causal lineage plus its records persists.",
+      "honest_refusal": false,
+      "library_dependencies": [
+        "No supplied library text describes this universe. The design is a rule-rewritten construction, not a claim quoted from the library.",
+        "Unsupported step: the specific ontology of a conserved substrate with modes and lineage-identity is a design choice. The library contains no cosmology that proves it."
+      ],
+      "resolution": "Under the rewritten rule, death is not an event that is made impossible; it is a predicate that cannot be defined, because the ontology has no countably bounded subject whose existence can irreversibly terminate.",
+      "rule_rewritten": "Replace the biological rule 'a subject is a bounded organism whose life can irreversibly cease' with 'a subject is a causally continuous mode of a conserved field; the field never ceases, and identity follows the lineage of constraints, not the persistence of any material configuration'.",
+      "stable_state_exists": true
+    }
+  },
+  "P2|C": {
+    "problem": "P2",
+    "arm": "C",
+    "effort": "high",
+    "library_chars": 100000,
+    "usage": {
+      "prompt_tokens": 83322,
+      "completion_tokens": 4385,
+      "total_tokens": 87707,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 3805
+      }
+    },
+    "retrieval_passages": 120,
+    "resolution": {
+      "classification": "impossible-problem",
+      "rule_rewritten": "The rule I replace is: 'every change in a thing must terminate in a state in which the thing is no longer, and the concept of an end is formulated as that terminal state.' The replacement is: every state is a determination within one closed manifold, change is re-determination of that manifold, and the series is given only as a regress in indefinitum.",
+      "constraints_addressed": [
+        {
+          "constraint": "the concept of death cannot be formulated",
+          "addressed": true,
+          "how": "A concept needs a schema, that is, the conditions of a possible experience. 'Death' would need a subject-substance that persists and is then absent, and a state of absence. The design removes both."
+        },
+        {
+          "constraint": "growth, decay, and memory still occur",
+          "addressed": true,
+          "how": "Growth is increasing synthesis and systematic connection; decay is decreasing intensive degree and fading clarity; memory is decaying sense, re-inscribed in the manifold."
+        },
+        {
+          "constraint": "consciousness still evolves",
+          "addressed": true,
+          "how": "Consciousness increases in regulative systematic unity, asymptotically, without a final state in which it stops."
+        }
+      ],
+      "resolution": "Design a universe as one closed, unbounded manifold. Being has no outside, so nothing can leave it. Negation is only limitation, so there is no null state. The self is a pattern of regulative unity, not a simple substance, so no bearer exists for the predicate 'is dead'. Change continues as re-determination of degree, arrangement, and clarity. Consciousness evolves by increasing systematic unity, forever approaching and never closing. Under these rules the word 'death' has no possible object, while growth, decay, memory, and evolving consciousness remain.",
+      "stable_state_exists": true,
+      "falsifiable_claim": "In such a universe every candidate 'end' is another configuration of the same manifold. The concept of death therefore fails to refer, without any thing being forbidden to change.",
+      "honest_refusal": false,
+      "library_dependencies": [
+        "kant-pure-reason#263",
+        "kant-pure-reason#269",
+        "kant-pure-reason#294",
+        "kant-pure-reason#306",
+        "kant-pure-reason#344",
+        "kant-pure-reason#353",
+        "einstein-relativity#52",
+        "aurelius-meditations#108",
+        "hobbes-leviathan#6"
+      ]
+    }
+  }
+}
