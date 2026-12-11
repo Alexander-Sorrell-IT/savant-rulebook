@@ -59,9 +59,11 @@ def build_cues():
     problems = {p["id"]: p for p in json.loads(Path("dataset/problems.json").read_text())["problems"]}
     cues = []
 
-    def add(text, dur, color=WHITE):
-        cues.append((text, dur, color))
+    def add(text, dur, color=WHITE, size=34):
+        cues.append((text, dur, color, size))
 
+    add({"kind": "title", "title": "RULEBOOK",
+         "sub": "10 impossible problems · 20 public-domain sources · 2,653,451 tokens · ONE request"}, 3.2)
     add("RENDERED REPLAY of the live run — every line is the run's own output", 2, ORANGE)
     add(">>> %d public-domain sources. %s chars. One library."
         % (len(man["sources"]), format(sum(s["chars"] for s in man["sources"]), ",")), 2.5, ORANGE)
@@ -84,7 +86,16 @@ def build_cues():
     xr = xref_load()
     add("XREF (citation check, code): arm A cited the load-bearing pair %s — "
         "arm C cited %s. Same rubric verdict, different universe."
-        % (xr.get("P1|A", {}).get("xref", "?"), xr.get("P1|C", {}).get("xref", "?")), 3.5, ORANGE)
+        % (xr.get("P1|A", {}).get("xref", "?"), xr.get("P1|C", {}).get("xref", "?")), 3, ORANGE)
+    add({"kind": "split",
+         "left": ("ARM A — WHOLE LIBRARY · 2,653,451 tok", GREEN,
+                  ["Rule rewritten: Newton, Lex I → Einstein stress-energy",
+                   "Cites newton-principia + einstein-relativity",
+                   "XREF 2/2 load-bearing sources · verdict: SOLVED"]),
+         "right": ("ARM C — RETRIEVAL · 81,652 tok", RED,
+                   ["Top-k passages: spherical geometry, not the law",
+                    "Builds a closed spherical universe, confining wells",
+                    "XREF 0/2 load-bearing sources · verdict: SOLVED"])}, 4.5)
     add(">>> The ledger (constraint validity is code; verdicts follow the pre-registered rubric).", 2.5, ORANGE)
     for pid in sorted({k.split("|")[0] for k in res}):
         arms = []
@@ -121,24 +132,56 @@ def validity_quick(problem, resolution):
     return validity(problem, resolution)[0]
 
 
+_font_cache = {}
+
+
+def font_for(size):
+    if size not in _font_cache:
+        _font_cache[size] = load_font(size)
+    return _font_cache[size]
+
+
 def render(cues, outdir):
     outdir = Path(outdir)
     outdir.mkdir(parents=True, exist_ok=True)
     for f in outdir.glob("*.png"):
         f.unlink()
-    font = load_font()
     approx = max(20, (W - 160) // 19)
     srt, durations = [], []
     t = 0.0
-    for i, (text, dur, color) in enumerate(cues):
+    for i, cue in enumerate(cues):
+        text, dur, color, size = (cue + (34,))[:4] if isinstance(cue, tuple) else (cue, 3, WHITE, 34)
         img = Image.new("RGB", (W, H), BG)
         d = ImageDraw.Draw(img)
-        y = 80
-        for line in wrap(text, approx):
-            d.text((80, y), line, font=font, fill=color)
-            y += 46
+        label = text if isinstance(text, str) else json.dumps(text)
+        if isinstance(text, dict) and text.get("kind") == "title":
+            f_big = font_for(120)
+            f_sub = font_for(36)
+            tw = d.textlength(text["title"], font=f_big)
+            d.text(((W - tw) / 2, H / 2 - 130), text["title"], font=f_big, fill=ORANGE)
+            sw = d.textlength(text["sub"], font=f_sub)
+            d.text(((W - sw) / 2, H / 2 + 30), text["sub"], font=f_sub, fill=WHITE)
+        elif isinstance(text, dict) and text.get("kind") == "split":
+            f_h = font_for(30)
+            f_l = font_for(27)
+            for col, (header, hcol, lines) in enumerate((text["left"], text["right"])):
+                x0 = 90 + col * (W // 2 - 40)
+                d.text((x0, 200), header, font=f_h, fill=hcol)
+                d.line((x0, 245, x0 + W // 2 - 140, 245), fill=hcol, width=3)
+                y = 290
+                for ln in lines:
+                    for wl in wrap(ln, 52):
+                        d.text((x0, y), wl, font=f_l, fill=WHITE)
+                        y += 40
+                    y += 14
+        else:
+            font = font_for(size)
+            y = 80
+            for line in wrap(text, approx):
+                d.text((80, y), line, font=font, fill=color)
+                y += 46
         img.save(outdir / ("frame_%03d.png" % i))
-        srt.append("%d\n%s --> %s\n%s\n" % (i, srt_time(t), srt_time(t + dur), text))
+        srt.append("%d\n%s --> %s\n%s\n" % (i, srt_time(t), srt_time(t + dur), label))
         durations.append(dur)
         t += dur
     Path("results/demo.srt").write_text("\n".join(srt), encoding="utf-8")

@@ -14,7 +14,7 @@ resolution, and publish the ledger — solved, dissolved, stuck, refused —
 **including the runs where the whole-context arm lost**.
 
 **[→ Live ledger: `results/report.html`](results/report.html)** ·
-**[→ Demo video (58s rendered replay): `results/demo.mp4`](results/demo.mp4)** ·
+**[→ Demo video (73s rendered replay): `results/demo.mp4`](results/demo.mp4)** ·
 **[→ Verification notes (what we retracted and why): `results/verification_notes.md`](results/verification_notes.md)**
 
 ## What the ledger shows
