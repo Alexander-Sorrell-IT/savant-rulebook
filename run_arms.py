@@ -69,12 +69,22 @@ def call_with_backoff(system, user, effort, max_attempts=6):
             with urllib.request.urlopen(req, timeout=7200) as resp:
                 return json.loads(resp.read().decode())
         except urllib.error.HTTPError as e:
-            if e.code == 429 and attempt < max_attempts - 1:
+            retryable = e.code == 429 or 500 <= e.code < 600
+            if retryable and attempt < max_attempts - 1:
                 wait = min(300, (2 ** attempt) * 10 + random.uniform(0, 5))
-                print("  429 (attempt %d) — backing off %.0fs" % (attempt + 1, wait))
+                print("  %s (attempt %d) — backing off %.0fs" % (e.code, attempt + 1, wait))
                 time.sleep(wait)
                 continue
             raise SystemExit("FATAL: %s %s" % (e.code, e.read().decode()[:1200]))
+        except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as e:
+            if attempt < max_attempts - 1:
+                wait = min(300, (2 ** attempt) * 10 + random.uniform(0, 5))
+                print("  network error (attempt %d) — backing off %.0fs: %s"
+                      % (attempt + 1, wait, str(e)[:80]))
+                time.sleep(wait)
+                continue
+            raise SystemExit("FATAL: network error after %d attempts: %s"
+                             % (max_attempts, str(e)[:200]))
 
 
 def bm25_retrieve(library_dir, query_terms, budget_tokens):

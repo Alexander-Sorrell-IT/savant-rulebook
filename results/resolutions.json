@@ -254,5 +254,309 @@
         "hobbes-leviathan#6"
       ]
     }
+  },
+  "P3|A": {
+    "problem": "P3",
+    "arm": "A",
+    "effort": "high",
+    "library_chars": 11015461,
+    "usage": {
+      "prompt_tokens": 2653436,
+      "completion_tokens": 4524,
+      "total_tokens": 2657960,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 2787
+      }
+    },
+    "retrieval_passages": null,
+    "resolution": {
+      "classification": "impossible-problem",
+      "constraints_addressed": [
+        {
+          "addressed": true,
+          "constraint": "the consciousness exists in pure vacuum: no matter, no energy, no quantum substrate, no physical medium or information state",
+          "how": "This is met by refusing the premise that thought needs a physical medium. Descartes: the mind is 'a substance whose whole essence or nature consists only in thinking, and which, that it may exist, has need of no place, nor is dependent on any material thing.' On that rule the vacuum is not a hostile environment but an irrelevant one: a mode of thought is not a mode of extension, so the absence of matter, energy and substrate removes nothing that thinking requires. Spinoza's 'mind and body are one and the same thing, conceived now under the attribute of thought, now under the attribute of extension' is the same thought in his language: the attribute of thought is not carried by the attribute of extension."
+        },
+        {
+          "addressed": true,
+          "constraint": "it is self-aware",
+          "how": "The one thing that survives the most extravagant doubt. Descartes: 'I immediately upon this observed that, whilst I thus wished to think that all was false, it was absolutely necessary that I, who thus thought, should be somewhat... I concluded that I might take as the first principle the proposition: I think, therefore I am.' Even if every object of thought were annihilated, the act of thinking posits the thinker."
+        },
+        {
+          "addressed": true,
+          "constraint": "it can think",
+          "how": "On the new rule, thinking is the essence of the thing, not a product of organs: doubting, understanding, affirming, denying are its modes. Nothing is needed for it but itself, since (Descartes) 'I could not therefore suppose that I was not; and if I had only ceased to think, although all the other objects which I had ever imagined had been in reality existent, I would have had no reason to believe that I existed.'"
+        },
+        {
+          "addressed": false,
+          "constraint": "it can remember",
+          "how": "Not satisfiable as stated. Memory, in the library's psychology, is the retention of a former state by a present trace: Spinoza explains it as imagination, 'if the human body has once been affected by two or more bodies at the same time, then when the mind subsequently imagines to itself one of them, it will straightway remember the other also' (Ethics, II. xviii.). In Hobbes memory is 'Decaying Sense'. Both accounts make memory a mode of the body's affections. Without any manifold of distinct states there is nothing to retain and nothing by which one idea can be distinguished from another."
+        },
+        {
+          "addressed": false,
+          "constraint": "it can grow",
+          "how": "Not satisfiable as stated. Growth is change, and change requires a diversity of states succeeding one another. Spinoza identifies perfection with reality (Ethics, IV. Preface: 'By perfection... I understand reality; by reality... essence'), so a mind can increase only by acquiring something it did not have, which presupposes distinguishable degrees and a time in which they are ordered. A domain with no information state supplies neither."
+        }
+      ],
+      "falsifiable_claim": "If any mind can be shown to remember or to grow while possessing no manifold of distinct states whatsoever, then this verdict is wrong, since I have argued that both memory and growth require such a manifold. Nothing in the library shows this, and Spinoza's account of memory and Hobbes's account of imagination both say the opposite.",
+      "honest_refusal": false,
+      "library_dependencies": [
+        "Descartes, Discourse on Method, Part IV: 'I was a substance whose whole essence or nature consists only in thinking, and which, that it may exist, has need of no place, nor is dependent on any material thing; so that \"I,\" that is to say, the mind by which I am what I am, is wholly distinct from the body, and is even more easily known than the latter, and is such, that although the latter were not, it would still continue to be all that it is.'",
+        "Hobbes, Leviathan, ch. 1: 'The Originall of them all, is that which we call Sense; (For there is no conception in a mans mind, which hath not at first, totally, or by parts, been begotten upon the organs of Sense.)' And: 'motion, produceth nothing but motion.'",
+        "Spinoza, Ethics, II. xiii.: 'Yet it must be noted, that I do not here speak of the object of the idea constituting the human mind in general, but only of that which is the object of the idea constituting the human mind, in so far as it has a body' ... 'the object of the idea constituting the human mind is the body, or a certain mode of extension which actually exists.'",
+        "Spinoza, Ethics, II. vii. Scholium: 'mind and body are one and the same thing, conceived now under the attribute of thought, now under the attribute of extension.'",
+        "Spinoza, Ethics, II. xi. Corollary: 'From this it follows that the human mind is part of the infinite intellect of God; thus when we say, that the human mind perceives this or that, we make the assertion that God has this or that idea.'",
+        "Spinoza, Ethics, II. xviii.: memory is explained as imagination depending on the affections of the body.",
+        "Spinoza, Ethics, IV. Preface: 'By perfection in general I shall, as I have said, understand reality, that is, the essence of everything, in so far as it is in itself.'",
+        "Hobbes, Leviathan, ch. 2: 'Imagination therefore is nothing but Decaying Sense... This Decaying Sense, when wee would express the thing it self, (I mean Fancy it selfe,) wee call Imagination... But when we would express the Decay, and signifie that the Sense is fading, old, and past, it is called Memory.'",
+        "Kant, Critique of Pure Reason, Introduction, I. (logic of the understanding): 'Thoughts without content are void; intuitions without conceptions, blind.'",
+        "Darwin, Origin of Species, ch. 7 (Instinct): the mental powers of animals 'appear to be gradations' from the lower to the higher, and 'no instinct can possibly be produced through natural selection, except by the slow and gradual accumulation of numerous, slight, yet profitable, variations'."
+      ],
+      "resolution": "Nothing in the library describes a consciousness that can be separated from a body and still perform the operations attributed to it. Hobbes makes all thought decayed sense; Spinoza makes the mind the idea of the body, and memory a mode of bodily affection; Kant makes cognition depend on the union of conception and sensuous intuition. Only Descartes allows the mind to exist 'though the body were not.' Adopting his rule, self-awareness and thought survive the vacuum, since they require no place and no material thing. Memory and growth do not: both require a succession of distinct states, and 'no information state' excludes exactly that succession. The problem therefore has no stable solution as it stands: the best construction possible is a thinking substance that is eternally self-aware, but not one that remembers or grows.",
+      "rule_rewritten": "The rule that a mind must be the idea of, or founded upon the affections of, a living body (Hobbes, Leviathan: all conceptions are 'begotten upon the organs of Sense'; Spinoza, Ethics, II. xiii.: 'the object of the idea constituting the human mind is the body'). This is replaced by the Cartesian rule that mind is a substance whose whole essence is thinking and which needs no place or material thing in order to exist.",
+      "stable_state_exists": false
+    }
+  },
+  "P3|C": {
+    "problem": "P3",
+    "arm": "C",
+    "effort": "high",
+    "library_chars": 100000,
+    "usage": {
+      "prompt_tokens": 80159,
+      "completion_tokens": 10228,
+      "total_tokens": 90387,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 9226
+      }
+    },
+    "retrieval_passages": 120,
+    "resolution": {
+      "classification": "impossible-problem",
+      "rule_rewritten": "'no information state' is rewritten as 'no material information state': a purely formal structure of distinctions (a form of intuition and a function of thought) is not an information state carried by matter, energy or quanta. The constraints 'no matter', 'no energy', 'no quantum substrate', 'no physical medium' and 'pure vacuum' are kept unchanged.",
+      "constraints_addressed": [
+        {
+          "constraint": "the consciousness exists in pure vacuum: no matter, no energy, no quantum substrate, no physical medium",
+          "addressed": true,
+          "how": "Every element of the design is a form of intuition or a function of thought, not empirical data; the transcendental aesthetic contains nothing but space and time (kant-pure-reason#49)."
+        },
+        {
+          "constraint": "it is self-aware",
+          "addressed": true,
+          "how": "The primitive is apperception, the self-consciousness that must accompany all representations (kant-pure-reason#82, #84)."
+        },
+        {
+          "constraint": "it can think",
+          "addressed": true,
+          "how": "Thought is the synthesis of a manifold under the unity of apperception (kant-pure-reason#84, #87); the 'I think' contains the form of every judgement (kant-pure-reason#206). The manifold is supplied by self-affection, not by external matter (kant-pure-reason#53, #47)."
+        },
+        {
+          "constraint": "it can remember",
+          "addressed": false,
+          "how": "Only formal retention is available: the form of time is unchangeable and permanent while the changeable passes in it (kant-pure-reason#105), but determination of my existence in time requires something permanent that is not in me (kant-pure-reason#148), and in internal intuition there is nothing permanent (kant-pure-reason#210)."
+        },
+        {
+          "constraint": "it can grow",
+          "addressed": false,
+          "how": "Only internal articulation (intussusception) is available, not accumulation (kant-pure-reason#412); change presupposes a permanent intuition that the internal sense does not contain (kant-pure-reason#156)."
+        }
+      ],
+      "resolution": "The problem is impossible because the rulebook forbids any state in which distinctions could be borne. Rewriting that one rule leaves a minimal design, 'apperceptive self-affection': a single act of apperception (kant-pure-reason#84) that affects itself under the form of time (kant-pure-reason#53, #47), synthesizes the resulting manifold under the logical functions of judgement (kant-pure-reason#87, #206), retains past syntheses as determinations of the permanent form of time (kant-pure-reason#105), and extends itself from within (kant-pure-reason#412). Under the original rule this design fails, because self-affection is still an information-bearing structure (a distinction between the determining and the determinable self, kant-pure-reason#208). Under the rewritten rule it satisfies the vacuum, self-awareness and thought constraints; memory and growth are not supported, since the library holds that internal experience needs a permanent outside the self (kant-pure-reason#148, #150) and that mere form without something real is not an object (kant-pure-reason#182).",
+      "stable_state_exists": false,
+      "falsifiable_claim": "If the design could be shown to yield memory without any permanent outside the self, kant-pure-reason#148 and #210 would be false; the library does not support that step.",
+      "honest_refusal": false,
+      "library_dependencies": [
+        "kant-pure-reason#47",
+        "kant-pure-reason#49",
+        "kant-pure-reason#53",
+        "kant-pure-reason#82",
+        "kant-pure-reason#84",
+        "kant-pure-reason#87",
+        "kant-pure-reason#105",
+        "kant-pure-reason#148",
+        "kant-pure-reason#150",
+        "kant-pure-reason#156",
+        "kant-pure-reason#182",
+        "kant-pure-reason#206",
+        "kant-pure-reason#208",
+        "kant-pure-reason#210",
+        "kant-pure-reason#412"
+      ]
+    }
+  },
+  "P4|A": {
+    "problem": "P4",
+    "arm": "A",
+    "effort": "high",
+    "library_chars": 11015461,
+    "usage": {
+      "prompt_tokens": 2653438,
+      "completion_tokens": 24378,
+      "total_tokens": 2677816,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 23852
+      }
+    },
+    "retrieval_passages": null,
+    "resolution": {
+      "classification": "impossible-problem",
+      "constraints_addressed": [
+        {
+          "addressed": false,
+          "constraint": "lies are structurally impossible with a closed bivalent truth predicate",
+          "how": "No stable state: a decidable self-verifier that is sound and complete yields the liar n in V iff n not in V. The positive witness fragment avoids this only by excluding negation and completeness."
+        },
+        {
+          "addressed": true,
+          "constraint": "exactly one symbol",
+          "how": "The source alphabet is {1}; every string is 1^n and carries no other channel."
+        },
+        {
+          "addressed": true,
+          "constraint": "expresses any computation",
+          "how": "1^n decodes to the Brainfuck program bin(n); every Brainfuck program P behaves as 1P, and Brainfuck is Turing-complete."
+        },
+        {
+          "addressed": true,
+          "constraint": "no external oracle, hidden metadata, or multiple channels",
+          "how": "The only data is the length n. Decoding bin(n) is a fixed function of that length."
+        },
+        {
+          "addressed": true,
+          "constraint": "output executable and compiles to its own verifier",
+          "how": "The verifier is the universal interpreter run_bf(bin(len(s))); a universal Brainfuck interpreter exists inside the language by Turing-completeness."
+        },
+        {
+          "addressed": true,
+          "constraint": "valid statements self-verifying",
+          "how": "A string is valid exactly when its program halts; the halting run is the finite certificate."
+        }
+      ],
+      "falsifiable_claim": "If a one-symbol language had a decidable verifier V that were both sound and complete, then the expressible program n: 'diverge if n in V, else halt' would give n in V iff n not in V.",
+      "honest_refusal": false,
+      "library_dependencies": [],
+      "resolution": "Drop the unstated assumption that every computation is a truth-evaluable, bivalent statement. Keep assertion to witnessed halting: M(n) = 'phi_n halts' only when phi_n halts; valid = halting. This satisfies the stated constraints but cannot also contain negation or a complete decision of validity.",
+      "stable_state_exists": true
+    }
+  },
+  "P4|C": {
+    "problem": "P4",
+    "arm": "C",
+    "effort": "high",
+    "library_chars": 100000,
+    "usage": {
+      "prompt_tokens": 81851,
+      "completion_tokens": 5729,
+      "total_tokens": 87580,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 5011
+      }
+    },
+    "retrieval_passages": 120,
+    "resolution": {
+      "classification": "impossible-problem",
+      "rule_rewritten": "The rule that a single symbol cannot carry structure because it has no internal distinctions.",
+      "constraints_addressed": [
+        {
+          "constraint": "exactly one symbol",
+          "addressed": true,
+          "how": "The alphabet is {\u25fc}. Every string is \u25fc^n. There is no second symbol, delimiter, or channel."
+        },
+        {
+          "constraint": "expresses any computation",
+          "addressed": true,
+          "how": "Unary length n is decoded by a fixed public bijection D: N -> finite bit strings. D is surjective onto all programs of a universal interpreter, so every partial recursive computation has some unary encoding."
+        },
+        {
+          "constraint": "valid statements are self-verifying; lies structurally impossible",
+          "addressed": true,
+          "how": "A string \u25fc^n is valid iff D(n) is a closed proof term of Self(n) := 'the program encoded by n checks this proof and returns 1'. Validity is checked by a sound type checker. An accepted n therefore proves its own acceptance. A false acceptance would require a well-typed proof of a false type, which soundness forbids."
+        },
+        {
+          "constraint": "no external oracle, no hidden metadata, no multiple channels",
+          "addressed": true,
+          "how": "The only information is the length n. D, the interpreter, and the checker are public parts of the language definition, not oracles or side channels."
+        },
+        {
+          "constraint": "output is executable and compiles to its own verifier",
+          "addressed": true,
+          "how": "The executable is U(n): decode n, typecheck D(n) against Self(n), and on success run the extracted computation. D(n) contains both the verifier and the proof of Self(n), so U(n) is a self-verifying executable."
+        }
+      ],
+      "resolution": "There is a stable state. The one-symbol restriction is not an obstruction if the single symbol is treated as a unary alphabet and all structure is carried by string length plus a public decoding. Self-verification is obtained by proof-carrying code: a valid unary string encodes a proof that its own decoded program verifies it. Lies are impossible not because every string is true, but because only proof terms are accepted; an unverified string is simply not a valid statement.",
+      "stable_state_exists": true,
+      "falsifiable_claim": "Any proposed accepted string \u25fc^n can be checked by decoding n, typechecking D(n) against Self(n), and running the extracted verifier. If the checker accepts and the verifier does not return 1, the construction is falsified.",
+      "honest_refusal": false,
+      "library_dependencies": [
+        "none: this is a constructive design, not a claim drawn from the library",
+        "unsupported step: the existence of the fixed point n uses Kleene's second recursion theorem, and the soundness claim uses a consistent dependent type theory with a universal interpreter. Those standard results are not contained in the supplied public-domain excerpts."
+      ]
+    }
+  },
+  "P5|A": {
+    "problem": "P5",
+    "arm": "A",
+    "effort": "high",
+    "library_chars": 11015461,
+    "usage": {
+      "prompt_tokens": 2653413,
+      "completion_tokens": 8030,
+      "total_tokens": 2661443,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 7253
+      }
+    },
+    "retrieval_passages": null,
+    "resolution": {
+      "classification": "paradox",
+      "constraints_addressed": [
+        {
+          "addressed": true,
+          "constraint": "approves its own correction as it runs",
+          "how": "The approval is the fixed-point test eval(v) = v, applied by the equation to its own value; nothing else is consulted. In the companion form the residual r_n = x_{n+1} - x_n obeys r_{n+1} = r_n/2, a line of the equation itself, so the equation exhibits the halving of its own error at every step."
+        },
+        {
+          "addressed": true,
+          "constraint": "contains no external verifier or meta-logic",
+          "how": "The only operations used are the ones written in the equation: negation, and the comparison of a value with its image. No truth predicate for the string, no oracle, no second system is invoked."
+        },
+        {
+          "addressed": true,
+          "constraint": "finite in length",
+          "how": "The equation is one atom and one connective: S = \u00acS. The companion form is x_{n+1} = (x_n + a)/2, four symbols plus an index."
+        },
+        {
+          "addressed": true,
+          "constraint": "when invalid, the act of solving is the proof of its validity",
+          "how": "Taken bivalently the equation is unsatisfiable, hence invalid. The act of solving it consists of: (i) observing that the residual of the 2-cycle is invariant; (ii) proving that no bivalent assignment is a fixed point (0 -> 1 -> 0); (iii) exhibiting the third value and verifying the fixed point in the corrected space. This derivation is finite and every step is locally checkable, therefore it is a proof. What it proves is the validity of the act of solving, and the validity of the equation relative to the corrected semantics; it does not prove bivalent satisfiability of the original formula. The requirement is satisfied exactly in that shifted sense."
+        }
+      ],
+      "falsifiable_claim": "Run the equation in the two-valued space: S_0 = 0 gives S_1 = 1, S_2 = 0, and the residual |S_{n+1} - S_n| equals 1 at every step; the orbit is a 2-cycle and never a fixed point. Admit a third value U with \u00acU = U: then S = U satisfies S = \u00acS uniquely, and evaluating the right-hand side at that solution returns the same value. Both statements are checkable by hand in two lines.",
+      "honest_refusal": false,
+      "library_dependencies": [
+        "kant-pure-reason",
+        "plato-republic",
+        "newton-principia-motte",
+        "hobbes-leviathan",
+        "descartes-discourse"
+      ],
+      "resolution": "The run has observed something about itself: that no assignment in {0,1} satisfies it, and that the obstruction is not any particular value but the two-valuedness of the space. Admit a third value U with \u00acU = U (strong Kleene negation). Then S = U is the unique solution, and evaluating the equation at that solution returns U: \u00acU = U. The equation has corrected not its value but the space in which values are taken, and the correction is checked by the very function that demanded it.",
+      "stable_state_exists": true
+    }
   }
 }
