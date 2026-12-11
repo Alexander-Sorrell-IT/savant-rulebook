@@ -1,0 +1,74 @@
+{
+  "rows": [
+    {
+      "key": "P7|A",
+      "tokens": 2653451,
+      "bucket": "full (~2.65M)",
+      "refused": true,
+      "self_report": "0/5",
+      "checked": "0/5 constraints"
+    },
+    {
+      "key": "P7|A-half5500000",
+      "tokens": 1149474,
+      "bucket": "half (~1.1M)",
+      "refused": false,
+      "self_report": "5/5",
+      "checked": "2/5 constraints"
+    },
+    {
+      "key": "P7|A-quarter",
+      "tokens": 523564,
+      "bucket": "quarter (~0.5M)",
+      "refused": false,
+      "self_report": "5/5",
+      "checked": "2/5 constraints"
+    },
+    {
+      "key": "P7|A-rep1",
+      "tokens": 2653451,
+      "bucket": "full (~2.65M)",
+      "refused": false,
+      "self_report": "5/5",
+      "checked": "4/5 constraints"
+    },
+    {
+      "key": "P7|A-rep2",
+      "tokens": 2653451,
+      "bucket": "full (~2.65M)",
+      "refused": false,
+      "self_report": "5/5",
+      "checked": "2/5 constraints"
+    },
+    {
+      "key": "P7|A-rep3",
+      "tokens": 2653451,
+      "bucket": "full (~2.65M)",
+      "refused": false,
+      "self_report": "5/5",
+      "checked": "3/5 constraints"
+    },
+    {
+      "key": "P7|C",
+      "tokens": 81693,
+      "bucket": "quarter (~0.5M)",
+      "refused": false,
+      "self_report": "5/5",
+      "checked": "3/5 constraints"
+    }
+  ],
+  "summary": {
+    "quarter (~0.5M)": {
+      "runs": 2,
+      "refused": 0
+    },
+    "half (~1.1M)": {
+      "runs": 1,
+      "refused": 0
+    },
+    "full (~2.65M)": {
+      "runs": 4,
+      "refused": 1
+    }
+  }
+}

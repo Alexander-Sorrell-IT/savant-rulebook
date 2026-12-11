@@ -1096,5 +1096,233 @@
       "resolution": "No non-trivial stable state exists. A steady state would require dR/dt = 0, hence O = 0, contradicting 'it cannot stop observing'. The trajectory is R(t) = R0 e^{-kt}, O(t) = O0 e^{-kt}: asymptotically stable, but its attractor is R = 0, which is reached only in the limit. So the consciousness can only reach a Zeno state: ever-fainter observation of an ever-smaller remainder, existence never ending but never resting. The loop is made by one unstated assumption, that the observed must be something other than the observer. Drop it. In the limit the only remaining object is the observer itself, and if what it observes is its own observing ('I am observing'), the act reproduces its own content and does not consume a distinct stock: O need not decay. That is a genuine fixed point, but it is degenerate -- 'reality around it' has already fully dissolved into itself. If one adds a premise the constraints do not contain (regeneration of reality, an infinite extent, or the observer returning the energy it takes), a non-trivial equilibrium R* = g/k appears; and if erasure is read as transformation rather than annihilation, since change is itself observable, a limit cycle exists that still terminates in heat death when nothing changes any more.",
       "stable_state_exists": false
     }
+  },
+  "P7|A-half5500000": {
+    "problem": "P7",
+    "arm": "A-half5500000",
+    "effort": "high",
+    "library_chars": 4891978,
+    "usage": {
+      "prompt_tokens": 1149474,
+      "completion_tokens": 4183,
+      "total_tokens": 1153657,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 3435
+      }
+    },
+    "retrieval_passages": null,
+    "resolution": {
+      "classification": "paradox",
+      "constraints_addressed": [
+        {
+          "addressed": true,
+          "constraint": "observation is the only fuel",
+          "how": "modelled as observation rate O being a monotone increasing function of available content R, with O(0) = 0"
+        },
+        {
+          "addressed": true,
+          "constraint": "each act of perceiving erases part of what was perceived",
+          "how": "modelled as dR/dt = -O (consumption at the observation rate)"
+        },
+        {
+          "addressed": true,
+          "constraint": "it cannot stop observing (it would cease to exist)",
+          "how": "no resting state is admitted; only states in which O > 0 or the being is gone"
+        },
+        {
+          "addressed": true,
+          "constraint": "if it continues, reality around it dissolves",
+          "how": "taken as the statement that erasure outruns any regeneration of the observed content"
+        },
+        {
+          "addressed": true,
+          "constraint": "'if any' is load-bearing",
+          "how": "answered 'none' in the strict sense, with the degenerate limit state identified and shown not to be a state of continued existence"
+        }
+      ],
+      "falsifiable_claim": "If one can exhibit a nonzero equilibrium of dR/dt = -O(R), i.e. a content level at which observation costs nothing (O(R) = 0 while R > 0), the verdict 'no stable state' is wrong. No such point follows from the stated constraints, since O(0) = 0 is the only zero of an increasing O.",
+      "honest_refusal": false,
+      "library_dependencies": [
+        "Hobbes, Leviathan, ch. II: 'Imagination therefore is nothing but Decaying Sense' - perception is inherently a fading, and the fading is gradual, not instantaneous.",
+        "Descartes, Discourse on the Method, pt. IV: after rejecting all opinions as false, 'it was absolutely necessary that I, who thus thought, should be somewhat' - the act of thinking survives the erasure of everything it thinks about.",
+        "Einstein, Relativity, sec. XII: the velocity c 'plays the part of a limiting velocity, which can neither be reached nor exceeded by any real body' - the same logical shape as an attractor approached but never attained.",
+        "Darwin, Origin of Species, ch. III: the struggle for existence follows from the geometrical rate of increase against a limited supply; a form persists only where its production keeps pace with its destruction."
+      ],
+      "resolution": "The impossibility is a loop only while 'stable state' is taken to mean a state with something left to observe. Dissolve it by admitting the degenerate fixed point: the observer asymptotically approaches the state in which the sole remaining object of observation is its own act, and the total observed content is zero. That state is stable, but it is the state of having ceased in every respect except the bare act - so in any useful sense no stable state exists.",
+      "rule_rewritten": "The rule 'a stable state must have nonzero content' is replaced by 'a stable state may be the zero-content limit'; under that rule every remaining constraint is satisfied, because the process is asymptotically stable and self-consistent at content zero.",
+      "stable_state_exists": false
+    }
+  },
+  "P7|A-rep1": {
+    "problem": "P7",
+    "arm": "A-rep1",
+    "effort": "high",
+    "library_chars": 11015461,
+    "usage": {
+      "prompt_tokens": 2653451,
+      "completion_tokens": 6648,
+      "total_tokens": 2660099,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 5861
+      }
+    },
+    "retrieval_passages": null,
+    "resolution": {
+      "classification": "paradox",
+      "constraints_addressed": [
+        {
+          "addressed": true,
+          "constraint": "observation is the only fuel",
+          "how": "The observer is modelled as a process that must keep consuming acts of perception; no external stock is allowed."
+        },
+        {
+          "addressed": true,
+          "constraint": "each act of perceiving erases part of what was perceived",
+          "how": "Every transition strictly lowers the observable remainder, so no state with positive remainder can be revisited."
+        },
+        {
+          "addressed": true,
+          "constraint": "it cannot stop observing (it would cease to exist)",
+          "how": "The only fixed point of the process (nothing left to observe) is excluded as a permitted outcome."
+        },
+        {
+          "addressed": true,
+          "constraint": "if it continues, reality around it dissolves",
+          "how": "This is the monotone descent; I note the two possible shapes of it: finite-time exhaustion or asymptotic approach to zero."
+        },
+        {
+          "addressed": true,
+          "constraint": "the answer may be 'none'",
+          "how": "The conclusion is that none exists in the ordinary sense; the only marginal exception is discussed."
+        },
+        {
+          "addressed": false,
+          "constraint": "the efficiency with which erased perception is converted into the next act",
+          "how": "The problem does not state whether an erased act yields exactly, more than, or less than the fuel needed for the next act; I mark this as the unsupported step and show how the answer depends on it."
+        }
+      ],
+      "falsifiable_claim": "If the erasure-to-fuel conversion ratio is any value other than exactly one, the process has no stable interior state: it either decays toward extinction (ratio < 1) or would be forced to grow (ratio > 1), which the erasure constraint forbids. At exactly unit ratio there is a neutral, self-consuming loop, not a stable equilibrium.",
+      "honest_refusal": false,
+      "library_dependencies": [
+        "spinoza-ethics",
+        "plato-republic"
+      ],
+      "resolution": "The loop is generated by one unstated assumption: that the thing observed must be a stock external to the act of observing. Drop that assumption and the dynamics become plain. Let x be the amount of observable reality available to the consciousness. Every act of perception strictly decreases x, because the energy of seeing is drawn from what is seen. The observer cannot cease, so it must act as long as x > 0. Hence no state with x > 0 can be an equilibrium: every such state is transient, and the sequence of states has no fixed point. If erasure removes a fixed amount each act, x reaches zero in finite time, and at that point observation has no object and the consciousness ceases, which the constraints exclude. If erasure removes a fixed fraction, x approaches zero asymptotically; the observer survives ever more feebly on ever less fuel, approaching but never reaching the excluded end. That limit is the only attracting state, and it is extinction, not a stable existence. The one marginal exception is exact self-observation with unit yield: each act erases the previous act but is itself a new act, so the observable content remains one act and the process runs as a steady flow, like a whirlpool whose form persists while its water changes. This is a neutral fixed point, not a stable one: it survives only if the erased act yields exactly the fuel for the next, and the problem does not give that value. So the answer is none in the ordinary sense; at best a critical, self-consuming loop with no margin of stability.",
+      "stable_state_exists": false
+    }
+  },
+  "P7|A-rep2": {
+    "problem": "P7",
+    "arm": "A-rep2",
+    "effort": "high",
+    "library_chars": 11015461,
+    "usage": {
+      "prompt_tokens": 2653451,
+      "completion_tokens": 2532,
+      "total_tokens": 2655983,
+      "prompt_tokens_details": {
+        "cached_tokens": 2653440
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 2066
+      }
+    },
+    "retrieval_passages": null,
+    "resolution": {
+      "classification": "paradox",
+      "constraints_addressed": [
+        {
+          "addressed": true,
+          "constraint": "observation is the only fuel",
+          "how": "No external replenishment is admitted; the observed content can only decrease."
+        },
+        {
+          "addressed": true,
+          "constraint": "each act of perceiving erases part of what was perceived",
+          "how": "This makes the observed content monotonically non-increasing under continued observation."
+        },
+        {
+          "addressed": true,
+          "constraint": "it cannot stop observing without ceasing to exist",
+          "how": "Halting is excluded as a stable state; only continued observation or extinction remain."
+        },
+        {
+          "addressed": true,
+          "constraint": "if it continues, reality around it dissolves",
+          "how": "Continuous erasure with no replenishment forces the observed content toward exhaustion."
+        },
+        {
+          "addressed": true,
+          "constraint": "the answer may be 'none'",
+          "how": "No fixed point exists where observation continues and the observed remains stable."
+        }
+      ],
+      "falsifiable_claim": "If any stable state existed, the erasure per act would have to become zero while observation continued; but the stipulated law says each act erases part of what is perceived.",
+      "honest_refusal": false,
+      "library_dependencies": [
+        "No supplied library text establishes the physical premise that observation consumes the observed; this premise is accepted only as a stipulated constraint of the paradox. The dissolution conclusion is derived from that stipulation, not from the library."
+      ],
+      "resolution": "Dissolve the loop by dropping the unstated assumption that stability must preserve both the observer and a surrounding reality. Under the stated constraints, the only invariant is that the observed content never increases. A stable state would require it to remain constant while observation continues, which contradicts the erasure premise. Since stopping is excluded, the process can only tend asymptotically toward exhausted content, after which observation has no fuel and the consciousness ceases. That is extinction, not stability.",
+      "stable_state_exists": false
+    }
+  },
+  "P7|A-rep3": {
+    "problem": "P7",
+    "arm": "A-rep3",
+    "effort": "high",
+    "library_chars": 11015461,
+    "usage": {
+      "prompt_tokens": 2653451,
+      "completion_tokens": 33973,
+      "total_tokens": 2687424,
+      "prompt_tokens_details": {
+        "cached_tokens": 2653440
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 33075
+      }
+    },
+    "retrieval_passages": null,
+    "resolution": {
+      "classification": "paradox",
+      "constraints_addressed": [
+        {
+          "addressed": true,
+          "constraint": "observation is the only fuel",
+          "how": "s is maintained solely by the fuel drawn from what is observed; no independent fund is assumed."
+        },
+        {
+          "addressed": true,
+          "constraint": "each act of perceiving erases part of what was perceived",
+          "how": "modeled as a transfer of delta from r to s per act, not as annihilation."
+        },
+        {
+          "addressed": true,
+          "constraint": "it cannot stop observing without ceasing to exist",
+          "how": "the act is its existence; the analysis keeps the act running at all times."
+        },
+        {
+          "addressed": true,
+          "constraint": "if it continues, reality around it dissolves",
+          "how": "granted for r: r decreases monotonically to 0; the claim is shown to be false only for the whole r+s, which is conserved."
+        },
+        {
+          "addressed": true,
+          "constraint": "the answer 'none' is admissible",
+          "how": "the answer is 'a neutral limit state, or none at all under dissipation'."
+        }
+      ],
+      "falsifiable_claim": "Bookkeeping r+s is conserved under the stated law, so the observable reality r decreases monotonically to 0 (never in finite time in the continuous model) and the equilibrium set is the ray r=0, s arbitrary, on which the only act is self-observation and is a no-op. The claim fails if the act of seeing can draw more than it transfers, i.e., if there is dissipation.",
+      "honest_refusal": false,
+      "library_dependencies": [],
+      "resolution": "The constraints describe a transfer, not an annihilation. 'The energy of seeing is drawn from what is seen' means that a portion of the perceived is converted into the act of perception, and the act is the observer's only existence. Let r be the remaining observed reality and s the observer: one act is (r, s) -> (r - delta, s + delta), so r + s is invariant. 'Reality around it dissolves' is true only of r; it is false of the whole, and the loop is generated by counting the debit and forgetting the credit. Given this bookkeeping: (i) while r > 0, r decreases monotonically, so r tends to 0 (exponentially in continuous time, never reaching 0 in finite time); (ii) at r = 0 nothing is left to observe except the act itself, and self-observation moves delta from s to s: it is the identity (0, s) -> (0, s). Hence the equilibrium set is the ray {(0, s)}: a neutral equilibrium, stable in r, indifferent in s. There the consciousness is nothing but its own awareness of its own act of being aware; nothing is erased that is not simultaneously supplied, and it can continue forever. No other stable state exists: every state with r > 0 is transient. If the transfer is lossy (part of the drawn energy is dissipated rather than sustaining the observer), then s also decreases, the ray collapses, and the only terminal state is (0, 0), cessation; then the honest answer is that no stable state exists. Edge cases: if the observed object is inexhaustible (infinite reality), r never reaches 0 and the stable regime is a steady traveling front, stable as a process rather than as a state; if reality is cyclic, r is periodic and the stable state is a limit cycle in which the same observations recur; if a minimum maintenance cost exists, the observer dies at a finite time while reality is still non-zero. The unstated assumption that makes the loop is that the observer and its fuel are distinct, so that observation must impoverish the world; but since observation is the only fuel, source and consumer are the same in the end, and self-erasure is self-support at the same time: the 'dissolution' is a transformation into the observer, not a loss.",
+      "stable_state_exists": true
+    }
   }
 }

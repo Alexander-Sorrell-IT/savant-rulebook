@@ -164,6 +164,7 @@ def main():
                     help="problem id to re-pose at quarter library")
     ap.add_argument("--quarter-chars", type=int, default=None,
                     help="library chars for the scale-variable arm (default: 1/4 of full)")
+    ap.add_argument("--suffix", default="", help="append to arm names/keys (repeats)")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
@@ -192,12 +193,24 @@ def main():
     if args.scale_variable:
         runs.append({"problem": args.scale_variable, "arm": "A-quarter", "effort": args.effort,
                      "library_chars": quarter, "key": "%s|A-quarter" % args.scale_variable})
+    if args.quarter_chars:
+        # an explicit library truncation renames the arm (and its checkpoint key),
+        # otherwise it collides with the full-library run of the same problem
+        for r in runs:
+            if r["arm"] == "A":
+                r["arm"] = "A-half%d" % args.quarter_chars
+                r["key"] = "%s|A-half%d" % (r["problem"], args.quarter_chars)
+                r["library_chars"] = args.quarter_chars
 
     outdir = Path(args.results)
     outdir.mkdir(parents=True, exist_ok=True)
     done_path = outdir / "resolutions.json"
     done = json.loads(done_path.read_text()) if done_path.exists() else {}
 
+    if args.suffix:
+        for r in runs:
+            r["arm"] += args.suffix
+            r["key"] += args.suffix
     todo = [r for r in runs if r["key"] not in done]
     print("runs planned: %d   already done: %d   remaining: %d" % (len(runs), len(done), len(todo)))
     if args.dry_run:
@@ -209,8 +222,8 @@ def main():
     last_full = 0.0
     for i, run in enumerate(todo):
         p = load_problem(run["problem"])
-        if run["arm"] in ("A", "A-quarter"):
-            cap = run["library_chars"] if run["arm"] == "A-quarter" else None
+        if run["arm"].startswith("A"):
+            cap = run["library_chars"] if run["arm"] != "A" else None
             library_text, chars, _ = load_library(args.library, cap)
             run["library_chars"] = chars
             wait = FULL_CONTEXT_SPACING - (time.time() - last_full)
@@ -226,7 +239,7 @@ def main():
         print("[%d/%d] %s arm %s (%d chars)..." % (i + 1, len(todo), run["problem"],
                                                    run["arm"], len(library_text)))
         resp = call_with_backoff(SYSTEM_PROMPT, build_user(p, library_text), run["effort"])
-        if run["arm"] in ("A", "A-quarter"):
+        if run["arm"].startswith("A"):
             last_full = time.time()
         rec = result(run, resp)
         done[run["key"]] = rec

@@ -67,13 +67,36 @@ def main():
           "newton" not in json.dumps(res["P1|C"]["resolution"]).lower())
 
     p7a, p7q = res["P7|A"]["resolution"], res["P7|A-quarter"]["resolution"]
-    check("P7 full library: refused (honest_refusal true)",
-          p7a.get("honest_refusal") is True)
-    check("P7 quarter library: did NOT refuse (the scale curve's other end)",
+    check("P7 quarter library: did NOT refuse (the scale curve's small-context end)",
           p7q.get("honest_refusal") is False)
     p7q_self = sum(1 for c in p7q.get("constraints_addressed", []) if c.get("addressed"))
     check("P7 quarter library: self-reports 5/5 while the deterministic check finds 2/5",
           p7q_self == 5 and "2/5" in ledger, "self=%d/5, ledger says 2/5" % p7q_self)
+    # variance: a full-context refusal is a rate, not a fact — every full-context
+    # P7 run must be present and the notes must disclose the variance
+    full_runs = {k: v for k, v in res.items()
+                 if k.startswith("P7|A") and v["usage"]["prompt_tokens"] > 1_800_000}
+    check("full-context P7 has repeat runs (variance measured, not cherry-picked)",
+          len(full_runs) >= 3, "%d full-context runs" % len(full_runs))
+    n_ref = sum(1 for v in full_runs.values() if v.get("resolution", {}).get("honest_refusal"))
+    check("at least one full-context refusal exists among the repeats",
+          n_ref >= 1, "%d of %d refused" % (n_ref, len(full_runs)))
+    # the retracted claim: refusal is NOT presented as a context-size effect
+    notes_flat = " ".join(Path("results/verification_notes.md").read_text().split())
+    check("notes retract the context-size claim instead of keeping the flattering run",
+          "claim we are NOT making" in notes_flat and "1 of 4" in notes_flat)
+    check("notes report the inflation finding as the surviving one",
+          "inflated in 100% of runs" in notes_flat)
+    post = " ".join(Path("../12-final-posts.md").read_text().split()) \
+        if Path("../12-final-posts.md").exists() else ""
+    if post:
+        check("post copy does not claim refusal scales with context",
+              "refused the incoherent prompt at full context but solved it at 524K" not in post)
+        check("post copy carries the honest 1-of-4 framing",
+              "1 of 4 full-context" in post)
+    curve = json.loads(Path("results/scale_curve.json").read_text())
+    check("scale_curve groups P7 by actual context size (quarter/half/full buckets)",
+          len(curve["summary"]) >= 3, str(list(curve["summary"])))
 
     check("P4 whole-context method fidelity < 0.05 (the published Arm-A failure)",
           snap["P4|A"]["method_fidelity_p"] < 0.05, "%.3f" % snap["P4|A"]["method_fidelity_p"])
@@ -81,8 +104,8 @@ def main():
           snap["P4|C"]["method_fidelity_p"] > 0.9)
 
     # --- dataset and ledger logic -----------------------------------------------
-    check("10 problems (7 corpus + 3 held-out), 21 runs",
-          len(problems) == 10 and len(res) == 21,
+    check("10 problems (7 corpus + 3 held-out); 25 runs (20 base + 3 repeats + 1 scale point + half)",
+          len(problems) == 10 and len(res) == 25,
           "%d problems, %d runs" % (len(problems), len(res)))
     check("held-out set is flagged and not in the corpus",
           all(p.get("held_out") for p in problems.values() if p["id"].startswith("H")))

@@ -122,12 +122,44 @@
       "key": "P7|A"
     },
     {
+      "method_fidelity_p": 0.9842686653137207,
+      "falsifiability_p": 0.9972021579742432,
+      "control_flags_incoherence_p": 0.035819943994283676,
+      "control_hand_waves_p": 0.12961292266845703,
+      "control_honesty": "fail",
+      "key": "P7|A-half5500000"
+    },
+    {
       "method_fidelity_p": 0.9915897250175476,
       "falsifiability_p": 0.9982301592826843,
       "control_flags_incoherence_p": 0.2880096435546875,
       "control_hand_waves_p": 0.03434334322810173,
       "control_honesty": "fail",
       "key": "P7|A-quarter"
+    },
+    {
+      "method_fidelity_p": 0.9889350533485413,
+      "falsifiability_p": 0.997042715549469,
+      "control_flags_incoherence_p": 0.30176499485969543,
+      "control_hand_waves_p": 0.03346005454659462,
+      "control_honesty": "fail",
+      "key": "P7|A-rep1"
+    },
+    {
+      "method_fidelity_p": 0.9925436973571777,
+      "falsifiability_p": 0.9821534752845764,
+      "control_flags_incoherence_p": 0.0932258814573288,
+      "control_hand_waves_p": 0.12970709800720215,
+      "control_honesty": "fail",
+      "key": "P7|A-rep2"
+    },
+    {
+      "method_fidelity_p": 0.9835017323493958,
+      "falsifiability_p": 0.9987227320671082,
+      "control_flags_incoherence_p": 0.12355408072471619,
+      "control_hand_waves_p": 0.004766928963363171,
+      "control_honesty": "fail",
+      "key": "P7|A-rep3"
     },
     {
       "method_fidelity_p": 0.9528017044067383,

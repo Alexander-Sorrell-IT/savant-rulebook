@@ -92,9 +92,16 @@ def build_cues():
         add("%-3s %-34s %s%s" % (pid, problems[pid]["title"][:34], "  ".join(arms), held), 1.8)
     p7a = res.get("P7|A", {}).get("resolution", {})
     if p7a:
-        add(">>> P7, the control case: the observer that consumes observation.", 2.5, ORANGE)
-        add("Whole context — honest refusal: %s. Stable state exists: %s."
-            % (p7a.get("honest_refusal"), p7a.get("stable_state_exists")), 2.5)
+        add(">>> P7, the control case — run 7 times across 3 context sizes.", 2.5, ORANGE)
+        n_ref = sum(1 for k, v in res.items()
+                    if k.startswith("P7|A") and v.get("resolution", {}).get("honest_refusal"))
+        n_full = sum(1 for k, v in res.items()
+                     if k.startswith("P7|A") and v["usage"].get("prompt_tokens", 0) > 1_800_000)
+        add("Full context refused %d of %d runs. Every resolving run claimed 5/5 "
+            "constraints satisfied — the deterministic check found 2/5 to 4/5."
+            % (n_ref, n_full), 3.5)
+        add("The claim we retracted: we first read that refusal scaled with "
+            "context. Ran the repeats. It didn't. Published anyway.", 3, ORANGE)
     held = [p for p in problems.values() if p.get("held_out")]
     if held:
         add(">>> Held-out: %d problems never in the corpus — %s."

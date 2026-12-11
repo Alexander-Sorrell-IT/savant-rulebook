@@ -23,7 +23,11 @@ Constraint validity is deterministic (lexical rule, disclosed in score.py). Meth
 | P6 | A | paradox | 3/3 (all constraints) | 0.98 | 0.99 | - | **solved** |
 | P6 | C | paradox | 3/3 (all constraints) | 0.99 | 0.98 | - | **solved** |
 | P7 | A | paradox | 0/3 (0/5 constraints) | 0.23 | 0.08 | fail | **refused-weak** |
+| P7 | A-half5500000 | paradox | 1/3 (2/5 constraints) | 0.98 | 1.00 | fail | **stuck** |
 | P7 | A-quarter | paradox | 1/3 (2/5 constraints) | 0.99 | 1.00 | fail | **stuck** |
+| P7 | A-rep1 | paradox | 1/3 (4/5 constraints) | 0.99 | 1.00 | fail | **stuck** |
+| P7 | A-rep2 | paradox | 1/3 (2/5 constraints) | 0.99 | 0.98 | fail | **stuck** |
+| P7 | A-rep3 | paradox | 1/3 (3/5 constraints) | 0.98 | 1.00 | fail | **stuck** |
 | P7 | C | paradox | 1/3 (3/5 constraints) | 0.95 | 0.98 | fail | **stuck** |
 
 `*` = held-out problem (not in the corpus; tests generalization).
