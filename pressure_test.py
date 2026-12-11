@@ -123,6 +123,20 @@ def main():
     check("notes disclose the Snap control-gate reading on P7|A",
           "letter of" in notes)
 
+    # --- repo hygiene -----------------------------------------------------------------
+    import os as _os
+    leak_pat = r"sk-proj-[A-Za-z0-9]{20,}"
+    home_pat = "/Users/" + _os.environ.get("USER", "")
+    hits = [h for h in subprocess.run(["git", "grep", "-lE", "%s|%s" % (leak_pat, home_pat)],
+                                      capture_output=True, text=True).stdout.splitlines()
+            if "pressure_test.py" not in h]
+    check("no key or home path tracked in the public repo", hits == [], str(hits))
+    tracked = subprocess.run(["git", "ls-files"], capture_output=True, text=True).stdout
+    check("reference resolutions and .env are gitignored, not tracked",
+          "dataset/reference.local.json" not in tracked and ".env" not in tracked)
+    r = subprocess.run([sys.executable, "report.py"], capture_output=True, text=True)
+    check("report.py regenerates from committed results", r.returncode == 0)
+
     print("\n%d passed, %d failed" % (len(PASS), len(FAIL)))
     if FAIL:
         print("FAILED:", ", ".join(FAIL))
