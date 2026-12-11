@@ -2,3 +2,4 @@ dataset/reference.local.json
 .env
 __pycache__/
 *.pyc
+results/frames/
