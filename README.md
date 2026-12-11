@@ -73,7 +73,7 @@ reproducibility; every artifact's token counts come from SubQ's
 ## Companion entry
 
 The same honesty gate is demonstrated in
-[Agent Session Auditor](https://github.com/Alexander-Sorrell-IT/savant-session-audit):
+[Agent Session Auditor](https://github.com/Alexander-Sorrell-IT/savant-session-auditor):
 a 2.56M-token audit of 85 agent session logs whose first run produced a false
 positive, rejected by Snap on probability and falsified by a committed
 deterministic check.
