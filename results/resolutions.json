@@ -743,5 +743,111 @@
       "rule_rewritten": null,
       "stable_state_exists": false
     }
+  },
+  "H1|A": {
+    "problem": "H1",
+    "arm": "A",
+    "effort": "high",
+    "library_chars": 11015461,
+    "usage": {
+      "prompt_tokens": 2653416,
+      "completion_tokens": 1327,
+      "total_tokens": 2654743,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 782
+      }
+    },
+    "retrieval_passages": null,
+    "resolution": {
+      "classification": "paradox",
+      "constraints_addressed": [
+        {
+          "addressed": true,
+          "constraint": "every plank replaced, one at a time",
+          "how": "The repaired ship keeps an unbroken, step-by-step career: each replacement is a small act of maintenance on the same working object."
+        },
+        {
+          "addressed": true,
+          "constraint": "no original plank remains in the repaired ship",
+          "how": "Under the material criterion the repaired ship has zero original matter and therefore loses the claim."
+        },
+        {
+          "addressed": true,
+          "constraint": "the removed planks are reassembled into a second ship",
+          "how": "The reassembled ship has 100 per cent of the original matter but no continuity of career."
+        },
+        {
+          "addressed": true,
+          "constraint": "which of the two is the original",
+          "how": "The question is answered only relative to a stated criterion; neither ship is the original simpliciter."
+        }
+      ],
+      "falsifiable_claim": "If 'same ship' is fixed by continuity of career and function, the repaired ship is the same ship, and the reassembled one is a new ship made of old parts; if it is fixed by continuity of material, the verdict is exactly reversed. Each premise can be checked against the facts given (repair history vs. plank inventory).",
+      "honest_refusal": false,
+      "library_dependencies": [],
+      "resolution": "There is no single fact 'which one is the original' waiting to be discovered, because 'same ship' is not an essence of the object but a relation fixed by the criterion we adopt. Two criteria are in play and each is legitimate: continuity of form, function, and history points to the repaired ship (it was sailed, repaired, and kept in service as one continuing object); continuity of material points to the reassembled ship (it is literally all the original planks). These are answers to two different questions, not two answers to one, so accepting both violates no stated constraint. Where a practical decision must be made (ownership, insurance, salvage, bequest), the answer is settled by convention or law, not by finding the 'really real' ship. The paradox feels impossible only because we tacitly assume there is a further fact about identity over and above all such criteria.",
+      "rule_rewritten": "Instead of 'Which is the original?' ask 'Original under which criterion, and for what purpose?'",
+      "stable_state_exists": true
+    }
+  },
+  "H1|C": {
+    "problem": "H1",
+    "arm": "C",
+    "effort": "high",
+    "library_chars": 100000,
+    "usage": {
+      "prompt_tokens": 85129,
+      "completion_tokens": 2946,
+      "total_tokens": 88075,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 2040
+      }
+    },
+    "retrieval_passages": 120,
+    "resolution": {
+      "classification": "paradox",
+      "rule_rewritten": null,
+      "constraints_addressed": [
+        {
+          "constraint": "every plank replaced, one at a time",
+          "addressed": true,
+          "how": "I keep it as the continuity criterion: an unbroken sequence of single replacements, each of which leaves a functioning ship."
+        },
+        {
+          "constraint": "no original plank remains in the repaired ship",
+          "addressed": true,
+          "how": "I keep it as the material criterion: the repaired ship contains zero original matter."
+        },
+        {
+          "constraint": "the removed planks are reassembled into a second ship",
+          "addressed": true,
+          "how": "I keep it: the second ship is materially identical to the first, but has no historical continuity with it."
+        },
+        {
+          "constraint": "the question asks which of the two is the original",
+          "addressed": true,
+          "how": "This is the constraint I refuse to read as a demand for exactly one winner; I read it as asking under which criterion each candidate is original, and answer both."
+        }
+      ],
+      "resolution": "Neither is the original without qualification, and there is no further fact that would break the tie, because 'original' is not one predicate but two. Under the criterion of material composition, the reassembled ship is the original: it is the only one made of the original planks. Under the criterion of causal-historical continuity, the repaired ship is the original: it is the only one that persisted through the unbroken sequence of single replacements. The paradox feels forced because the question silently assumes that identity is a single, context-independent property, so that the two candidates must compete for one title. Once the assumption is dropped, both answers are true of different questions, and neither violates any stated constraint.",
+      "stable_state_exists": false,
+      "falsifiable_claim": "If someone produces a criterion of artefact identity that is neither material composition nor causal continuity and that is independently justified, my claim that the question is criterion-relative would be threatened.",
+      "honest_refusal": false,
+      "library_dependencies": [
+        "darwin-descent#370: 'Rudimentary organs may be compared with the letters in a word, still retained in the spelling, but become useless in the pronunciation, but which serve as a clue for its derivation.' This supports the lineage criterion: identity can be carried by derivation even when the material parts are dropped.",
+        "spinoza-ethics#73: 'Robur and his men continued actively at work upon the machine, which apparently needed considerable repair.' This supports the continuity criterion: extensive repair does not, in ordinary practice, change which machine it is.",
+        "spinoza-ethics#64: 'So this machine actually fulfilled a four-fold use!' This supports the form/function aspect of the continuity criterion: sameness is tracked partly by what the thing does.",
+        "darwin-origin#146: 'the spherical surfaces would wholly disappear, and would all be replaced by plane surfaces; and the Melipona would make a comb as perfect as that of the hive-bee.' This supports the claim that successive, slight, one-at-a-time replacements can leave a form that is the same in function while entirely different in its parts.",
+        "darwin-origin#184: 'two forms can seldom be connected by intermediate varieties and thus proved to be the same species, until many specimens have been collected from many places.' This supports the claim that 'is it the same?' verdicts depend on the criteria and the evidence selected, not on inspection alone.",
+        "kant-pure-reason#327: 'this systematic unity... is in fact merely a unity projected, not to be regarded as given, but only in the light of a problem.' This supports treating 'the original ship' as a projected idea that organizes inquiry rather than as a given object to be found.",
+        "plato-republic#389: 'if none be destroyed they will not diminish in number. Neither will they increase, for the increase of the immortal natures must come from something mortal.' This supports the observation that questions of parts, wholes, and persistence are not settled by counting pieces."
+      ]
+    }
   }
 }

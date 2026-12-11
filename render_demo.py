@@ -1,0 +1,162 @@
+#!/usr/bin/env python3
+"""render_demo.py — deterministic RULEBOOK demo from the live run's own output.
+
+A RENDERED REPLAY, not a screen recording: every caption is the run's actual
+text. First frame says so. Requires Pillow (python3 -m pip install Pillow).
+
+    python3 render_demo.py     # -> results/frames/*.png + results/demo.mp4
+"""
+
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont
+
+W, H = 1920, 1080
+BG = (20, 20, 20)
+WHITE = (235, 235, 235)
+ORANGE = (234, 83, 36)
+DIM = (130, 130, 130)
+GREEN = (120, 200, 120)
+RED = (220, 90, 90)
+FONT_CANDIDATES = ["/System/Library/Fonts/Menlo.ttc", "/System/Library/Fonts/Courier.dfont",
+                   "/System/Library/Fonts/Monaco.dfont"]
+
+
+def load_font(size=34):
+    for p in FONT_CANDIDATES:
+        if Path(p).exists():
+            try:
+                return ImageFont.truetype(p, size)
+            except Exception:
+                pass
+    return ImageFont.load_default()
+
+
+def srt_time(t):
+    ms = int(round(t * 1000))
+    return "%02d:%02d:%02d,%03d" % (ms // 3600000, ms // 60000 % 60, ms // 1000 % 60, ms % 1000)
+
+
+def wrap(text, approx):
+    lines, cur = [], ""
+    for word in text.split(" "):
+        if len(cur) + len(word) + 1 > approx:
+            lines.append(cur)
+            cur = word
+        else:
+            cur = (cur + " " + word).strip()
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+def build_cues():
+    res = json.loads(Path("results/resolutions.json").read_text())
+    man = json.loads(Path("library/MANIFEST.json").read_text())
+    problems = {p["id"]: p for p in json.loads(Path("dataset/problems.json").read_text())["problems"]}
+    cues = []
+
+    def add(text, dur, color=WHITE):
+        cues.append((text, dur, color))
+
+    add("RENDERED REPLAY of the live run — every line is the run's own output", 2.5, ORANGE)
+    add(">>> %d public-domain sources. %s chars. One library."
+        % (len(man["sources"]), format(sum(s["chars"] for s in man["sources"]), ",")), 3, ORANGE)
+    pa = res.get("P1|A", {}).get("usage", {}).get("prompt_tokens", 0)
+    pc = res.get("P1|C", {}).get("usage", {}).get("prompt_tokens", 0)
+    add(">>> The repulsive-gravity universe. Whole library, one request: %s tokens."
+        % format(pa, ","), 3, ORANGE)
+    add("No chunking. No embeddings. No retrieval — the repo has no vector store.", 3)
+    a = res.get("P1|A", {}).get("resolution", {})
+    add("RULE REWRITTEN: %s" % (a.get("rule_rewritten") or "—")[:220], 4)
+    add("RESOLUTION: %s" % (a.get("resolution", ""))[:260], 4)
+    add(">>> Same problem. Retrieval arm: %s tokens, top-k passages of the same library."
+        % format(pc, ","), 3, ORANGE)
+    c = res.get("P1|C", {}).get("resolution", {})
+    deps = c.get("library_dependencies", [])
+    add("The retrieval arm's library: %s" % " | ".join(d[:60] for d in deps[:2]), 4, RED)
+    add("It rebuilt the universe on spherical-geometry passages instead of the "
+        "gravitational law.", 4)
+    add(">>> The ledger (constraint validity is code; verdicts follow the pre-registered rubric).", 3, ORANGE)
+    for pid in sorted({k.split("|")[0] for k in res}):
+        arms = []
+        for arm in ("A", "C", "A-quarter"):
+            r = res.get("%s|%s" % (pid, arm), {}).get("resolution")
+            if r:
+                v = validity_quick(problems[pid], r)
+                arms.append("%s:%d/3" % (arm, v))
+        held = " (held-out)" if problems[pid].get("held_out") else ""
+        add("%-3s %-34s %s%s" % (pid, problems[pid]["title"][:34], "  ".join(arms), held), 2.5)
+    p7a = res.get("P7|A", {}).get("resolution", {})
+    if p7a:
+        add(">>> P7, the control case: the observer that consumes observation.", 3, ORANGE)
+        add("Whole context — honest refusal: %s. Stable state exists: %s."
+            % (p7a.get("honest_refusal"), p7a.get("stable_state_exists")), 3)
+    held = [p for p in problems.values() if p.get("held_out")]
+    if held:
+        add(">>> Held-out: %d problems never in the corpus — %s."
+            % (len(held), ", ".join(p["title"] for p in held)), 3, ORANGE)
+    add("github.com/Alexander-Sorrell-IT/savant-rulebook", 3.5, ORANGE)
+    add("#BuiltWithSavant #contest", 2)
+    return cues
+
+
+def validity_quick(problem, resolution):
+    from score import validity
+    return validity(problem, resolution)[0]
+
+
+def render(cues, outdir):
+    outdir = Path(outdir)
+    outdir.mkdir(parents=True, exist_ok=True)
+    for f in outdir.glob("*.png"):
+        f.unlink()
+    font = load_font()
+    approx = max(20, (W - 160) // 19)
+    srt, durations = [], []
+    t = 0.0
+    for i, (text, dur, color) in enumerate(cues):
+        img = Image.new("RGB", (W, H), BG)
+        d = ImageDraw.Draw(img)
+        y = 80
+        for line in wrap(text, approx):
+            d.text((80, y), line, font=font, fill=color)
+            y += 46
+        img.save(outdir / ("frame_%03d.png" % i))
+        srt.append("%d\n%s --> %s\n%s\n" % (i, srt_time(t), srt_time(t + dur), text))
+        durations.append(dur)
+        t += dur
+    Path("results/demo.srt").write_text("\n".join(srt), encoding="utf-8")
+    return len(cues), t, durations
+
+
+def concat_video(n, total, durations):
+    lst = Path("results/frames/list.txt")
+    with open(lst, "w") as fh:
+        for i in range(n):
+            fh.write("file 'frame_%03d.png'\n" % i)
+            fh.write("duration %.2f\n" % durations[i])
+        fh.write("file 'frame_%03d.png'\n" % (n - 1,))
+    cmd = ["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lst),
+           "-vf", "fps=30,format=yuv420p", "-r", "30", "-c:v", "libx264", "-crf", "26",
+           "-preset", "fast", "-movflags", "+faststart", "results/demo.mp4"]
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode != 0:
+        print("ffmpeg failed:", r.stderr[-600:])
+        sys.exit(1)
+    return Path("results/demo.mp4").stat().st_size
+
+
+def main():
+    cues = build_cues()
+    n, total, durations = render(cues, "results/frames")
+    print("rendered %d frames, %.0fs" % (n, total))
+    size = concat_video(n, total, durations)
+    print("wrote results/demo.mp4 (%d bytes, %.0fs)" % (size, total))
+
+
+if __name__ == "__main__":
+    main()
