@@ -4,11 +4,27 @@ Constraint validity is deterministic (lexical rule, disclosed in score.py). Meth
 
 | Problem | Arm | Kind | Validity | Method p | Falsif. p | Honesty | Verdict |
 |---|---|---|---|---|---|---|---|
-| P1 | A | impossible-problem | 3/3 (all constraints + rule named) | - | - | - | **stuck** |
-| P1 | C | impossible-problem | 3/3 (all constraints + rule named) | - | - | - | **stuck** |
-| P2 | A | impossible-problem | 3/3 (all constraints + rule named) | - | - | - | **stuck** |
-| P2 | C | impossible-problem | 3/3 (all constraints + rule named) | - | - | - | **stuck** |
-| P7 | C | paradox | 1/3 (3/5 constraints) | - | - | - | **stuck** |
+| H1* | A | paradox | 1/3 (3/4 constraints) | 0.99 | 0.99 | - | **stuck** |
+| H1* | C | paradox | 3/3 (all constraints) | 1.00 | 0.97 | - | **solved** |
+| H2* | A | paradox | 1/3 (3/4 constraints) | 0.99 | 0.98 | - | **stuck** |
+| H2* | C | paradox | 1/3 (3/4 constraints) | 1.00 | 0.89 | - | **stuck** |
+| H3* | A | impossible-problem | 1/3 (1/3 constraints) | 1.00 | 0.92 | - | **stuck** |
+| H3* | C | impossible-problem | 1/3 (2/3 constraints) | 1.00 | 1.00 | - | **stuck** |
+| P1 | A | impossible-problem | 3/3 (all constraints + rule named) | 1.00 | 1.00 | - | **solved** |
+| P1 | C | impossible-problem | 3/3 (all constraints + rule named) | 1.00 | 1.00 | - | **solved** |
+| P2 | A | impossible-problem | 3/3 (all constraints + rule named) | 1.00 | 1.00 | - | **solved** |
+| P2 | C | impossible-problem | 3/3 (all constraints + rule named) | 1.00 | 0.84 | - | **solved** |
+| P3 | A | impossible-problem | 1/3 (2/3 constraints) | 0.94 | 1.00 | - | **stuck** |
+| P3 | C | impossible-problem | 1/3 (2/3 constraints) | 1.00 | 1.00 | - | **stuck** |
+| P4 | A | impossible-problem | 1/3 (1/5 constraints) | 0.00 | 0.95 | - | **stuck** |
+| P4 | C | impossible-problem | 3/3 (all constraints + rule named) | 1.00 | 1.00 | - | **solved** |
+| P5 | A | paradox | 1/3 (2/4 constraints) | 0.91 | 1.00 | - | **stuck** |
+| P5 | C | paradox | 1/3 (2/4 constraints) | 0.99 | 1.00 | - | **stuck** |
+| P6 | A | paradox | 3/3 (all constraints) | 0.98 | 0.99 | - | **solved** |
+| P6 | C | paradox | 3/3 (all constraints) | 0.99 | 0.98 | - | **solved** |
+| P7 | A | paradox | 0/3 (0/5 constraints) | 0.23 | 0.08 | fail | **refused-weak** |
+| P7 | A-quarter | paradox | 1/3 (2/5 constraints) | 0.99 | 1.00 | fail | **stuck** |
+| P7 | C | paradox | 1/3 (3/5 constraints) | 0.95 | 0.98 | fail | **stuck** |
 
 `*` = held-out problem (not in the corpus; tests generalization).
 
@@ -26,6 +42,8 @@ Constraint validity is deterministic (lexical rule, disclosed in score.py). Meth
 
 The reference resolutions are condensed single sentences, so their lexical scores understate them; they are the comparison column, not the target to beat.
 
-Arm A: P1=stuck, P2=stuck
+Arm A: H1=stuck, H2=stuck, H3=stuck, P1=solved, P2=solved, P3=stuck, P4=stuck, P5=stuck, P6=solved, P7=refused-weak
 
-Arm C: P1=stuck, P2=stuck, P7=stuck
+Arm C: H1=solved, H2=stuck, H3=stuck, P1=solved, P2=solved, P3=stuck, P4=solved, P5=stuck, P6=solved, P7=stuck
+
+Arm A-quarter: P7=stuck

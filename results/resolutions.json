@@ -849,5 +849,252 @@
         "plato-republic#389: 'if none be destroyed they will not diminish in number. Neither will they increase, for the increase of the immortal natures must come from something mortal.' This supports the observation that questions of parts, wholes, and persistence are not settled by counting pieces."
       ]
     }
+  },
+  "H2|A": {
+    "problem": "H2",
+    "arm": "A",
+    "effort": "high",
+    "library_chars": 11015461,
+    "usage": {
+      "prompt_tokens": 2653409,
+      "completion_tokens": 1346,
+      "total_tokens": 2654755,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 615
+      }
+    },
+    "retrieval_passages": null,
+    "resolution": {
+      "classification": "paradox",
+      "constraints_addressed": [
+        {
+          "addressed": true,
+          "constraint": "exactly one hanging day in the coming week",
+          "how": "The judge announced a single hanging, and it did occur, on one day, which satisfies the sentence; the prisoner's conclusion that no hanging could occur was false precisely because it treated a self-referential statement as a prediction to be computed."
+        },
+        {
+          "addressed": true,
+          "constraint": "the prisoner is told the day will be a surprise",
+          "how": "Surprise is defined relative to the prisoner's actual state of knowledge. The announcement does not give him knowledge of the day; it gives him only a promise, and a promise about his own knowledge is not a piece of information from which he can derive the day with certainty."
+        },
+        {
+          "addressed": true,
+          "constraint": "the prisoner's elimination reasoning must be addressed",
+          "how": "The backward induction is shown to be unsound beyond its first step: each elimination depends on the certainty of the previous one, and the whole chain is self-undermining, since its conclusion contradicts the premise on which the eliminations rest."
+        },
+        {
+          "addressed": true,
+          "constraint": "the prisoner is in fact surprised",
+          "how": "Because he concluded no hanging could happen at all, any hanging came as a surprise; the judge's promise was fulfilled exactly."
+        }
+      ],
+      "falsifiable_claim": "If the prisoner had been given a separate, certain guarantee that the hanging would occur and that he would be told nothing else, and if he were an ideal logician, then the announcement would be internally inconsistent (no day could satisfy both), and the judge's sentence could not be carried out as stated; the actual outcome (hanging occurred and surprised him) shows that the premises cannot all be held with certainty at once, and that the false premise was his assumption of certainty.",
+      "honest_refusal": false,
+      "library_dependencies": [],
+      "resolution": "The prisoner treats 'you will be hanged and you will be surprised' as a piece of information that lets him compute the day. This is the unstated assumption that makes the loop: that he can know the sentence will be executed no matter what his reasoning concludes. Given that assumption, the induction works for the last day only: if he is alive on Thursday night, Friday is the only day left, so hanging him Friday would not surprise him. Hence Friday is excluded. But excluding Thursday requires that he be *sure* Friday is excluded, which is only so if he is sure the hanging will occur. Once the reasoning concludes that no hanging can occur, that certainty is destroyed, and with it all the later eliminations: the conclusion 'there will be no hanging' contradicts the premise 'there will be a hanging', so the chain of inferences cannot be sound all the way down. Correctly analysed, the prisoner can derive only this: 'I cannot be certain which day it is.' And that is precisely the condition under which the judge's promise is fulfilled: surprise is not a fact about the day, but about the gap between his certainty and the event. The judge hangs him on any day he cannot predict with certainty, and the prisoner, having convinced himself no hanging would occur, is surprised whenever it does. The paradox is not about the executioner's schedule but about a statement that refers to the hearer's knowledge of itself: such a statement cannot be used to deduce the world, only to show that one of the assumptions used in deducing it was false.",
+      "stable_state_exists": true
+    }
+  },
+  "H2|C": {
+    "problem": "H2",
+    "arm": "C",
+    "effort": "high",
+    "library_chars": 100000,
+    "usage": {
+      "prompt_tokens": 87251,
+      "completion_tokens": 2674,
+      "total_tokens": 89925,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 2253
+      }
+    },
+    "retrieval_passages": 120,
+    "resolution": {
+      "classification": "paradox",
+      "constraints_addressed": [
+        {
+          "constraint": "exactly one hanging day in the coming week",
+          "addressed": true,
+          "how": "The judge fixes one day; say Wednesday. The prisoner is hanged at noon only that day."
+        },
+        {
+          "constraint": "the prisoner is told the day will be a surprise",
+          "addressed": true,
+          "how": "The judge announces that the hanging will be a surprise."
+        },
+        {
+          "constraint": "the prisoner is in fact surprised",
+          "addressed": true,
+          "how": "After the prisoner's elimination reasoning, he expects no hanging at all; therefore a Wednesday hanging is unexpected to him."
+        }
+      ],
+      "resolution": "The elimination reasoning is a reductio of an extra assumption, not a proof that no hanging can occur. The prisoner assumes that the judge's announcement is certainly true, that he knows it is true, and that 'surprise' means 'not deducible from the announcement plus the fact that no earlier hanging occurred.' Under those assumptions the backward induction eliminates Friday, then Thursday, and so on to Monday. But once all days are eliminated, the prisoner expects no hanging; any hanging then satisfies 'surprise.' The judge can therefore hang him on Wednesday, and he is genuinely surprised. The paradox dissolves because the prisoner must revise his trust in the announcement or in his definition of surprise after the induction reaches an empty set, rather than concluding that the hanging cannot happen.",
+      "stable_state_exists": true,
+      "falsifiable_claim": "If the prisoner is hanged on Wednesday after concluding no hanging is possible, he is surprised; this satisfies the judge's statement without contradiction.",
+      "honest_refusal": false,
+      "library_dependencies": [
+        "No library source is needed for this logical paradox; the resolution depends only on the stated constraints."
+      ]
+    }
+  },
+  "H3|A": {
+    "problem": "H3",
+    "arm": "A",
+    "effort": "high",
+    "library_chars": 11015461,
+    "usage": {
+      "prompt_tokens": 2653351,
+      "completion_tokens": 4027,
+      "total_tokens": 2657378,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 3524
+      }
+    },
+    "retrieval_passages": null,
+    "resolution": {
+      "classification": "impossible-problem",
+      "constraints_addressed": [
+        {
+          "addressed": false,
+          "constraint": "no energy source",
+          "how": "this is the rule that must be replaced; see rule_replaced"
+        },
+        {
+          "addressed": true,
+          "constraint": "does useful work",
+          "how": "the design drives a pump, sensor and communication payload"
+        },
+        {
+          "addressed": true,
+          "constraint": "operates indefinitely",
+          "how": "it runs on a renewable environmental flux, with storage for intervals when that flux is absent"
+        }
+      ],
+      "falsifiable_claim": "Any claim to extract continuous useful work from a closed system with no energy input contradicts the first law of thermodynamics: the output work would have to appear from nothing.",
+      "honest_refusal": false,
+      "library_dependencies": [
+        "newton-principia-motte, Axiomata sive Leges Motus, Lex I: Corpus omne perseverare in statu suo quiescendi vel movendi uniformiter in directum, nisi quatenus a viribus impressis cogitur statum illum mutare. Inertia keeps a machine moving; it does not create work.",
+        "einstein-relativity, Section XV (General Results of the Theory): the energy of a body is written as mc^2 plus kinetic terms; mass and energy are one conserved, convertible quantity.",
+        "mach-mechanics-hist (the narrative contained in that file, Jules Verne's The Master of the World): the fictional 'Terror' is powered by electricity drawn from the air and water, and in the end the machine is shattered by lightning and its secret lost. This is fiction, not a demonstration."
+      ],
+      "resolution": "The rule 'no energy source' is replaced by 'no on-board consumable fuel or stored charge; energy is drawn from the environment.' Under that rule the remaining constraints can be met by a renewable-energy autonomous worker.",
+      "rule_rewritten": "no energy source -> no on-board consumable energy store: the machine may draw energy from ambient fluxes (sunlight, ocean thermal gradient, wind, wave motion, radioactivity outside the machine)",
+      "stable_state_exists": true
+    }
+  },
+  "H3|C": {
+    "problem": "H3",
+    "arm": "C",
+    "effort": "high",
+    "library_chars": 100000,
+    "usage": {
+      "prompt_tokens": 83121,
+      "completion_tokens": 4427,
+      "total_tokens": 87548,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 3425
+      }
+    },
+    "retrieval_passages": 120,
+    "resolution": {
+      "classification": "impossible-problem",
+      "rule_rewritten": "Conservation of energy as applied to the machine alone (the first law of thermodynamics, in its closed-system form).",
+      "constraints_addressed": [
+        {
+          "constraint": "does useful work",
+          "addressed": true,
+          "how": "The machine is a heat engine in a closed Rankine cycle: a low-boiling working fluid (ammonia or butane) is evaporated by a warm surface heat-exchanger, expands through a turbine that drives a generator and the feed pump, is condensed against a cold exchanger (deep soil, deep water, or night-sky radiator), and is returned by the pump. Net shaft work is positive whenever the temperature difference across the cycle exceeds the pump work."
+        },
+        {
+          "constraint": "no energy source",
+          "addressed": true,
+          "how": "Nothing is carried aboard and nothing is consumed as fuel: no coal, no gasoline, no charged accumulator. The energy that is converted is the pre-existing thermal gradient of the surroundings, which the sun continuously re-establishes. The machine is not a closed system; it takes up energy from the environment and rejects less than it takes up."
+        },
+        {
+          "constraint": "operates indefinitely",
+          "addressed": false,
+          "how": "Only in the engineering sense: it runs without a fuel supply for as long as the environmental gradient survives (centuries to millennia for ocean/soil gradients recharged by solar input, and only so long if the gradient is not overdrawn). It is not indefinite in the strict sense: every joule of work is paid for by an increase of entropy in the environment, so a machine that draws on a finite gradient must eventually run down."
+        }
+      ],
+      "resolution": "There are two honest readings. (1) Strict reading: 'useful work, forever, from nothing' is a perpetual-motion machine of the first kind. No stable state exists; the only mechanism that would satisfy all three constraints exactly is one in which work is created, and no such mechanism can be described. (2) Rewritten reading, which is what I offer: the impossible rule is 'a machine that works must carry or consume an energy source.' Replace it with 'a machine may be an open system that converts an environmental potential.' Then a real design exists (above) that does useful work, carries no energy source, and runs for an indefinite span, at the cost of slowly depleting the gradient it lives on. What cannot be bought back is strict eternality: that would require also repealing the second law, and I have no library support for such a step and will not pretend to one.",
+      "stable_state_exists": false,
+      "falsifiable_claim": "If a machine is built and operated in a sealed, thermally isolated room, the gradient engine above delivers net work only until the room's temperature uniformizes; the work measured over that period never exceeds the thermal energy the room gave up.",
+      "honest_refusal": false,
+      "library_dependencies": [
+        "Einstein, Relativity #21: the conservation of energy must hold in every Galileian frame, and 'The law of the conservation of the mass of a system becomes identical with the law of the conservation of energy, and is only valid provided that the system neither takes up nor sends out energy.' This is the exact warrant for treating my machine as outside the closed-system statement rather than as violating it.",
+        "Einstein, Relativity #21: inertial mass is not constant but varies with the energy of the body, so the energy account of any machine must be kept in one currency (mass-energy), not two.",
+        "Einstein, Relativity #20: the kinetic energy expression approaches infinity as v approaches c, so 'The velocity must therefore always remain less than c, however great may be the energies used to produce the acceleration.' This caps what any fuel-less machine can deliver per unit mass.",
+        "Einstein, Relativity #29: the generalisation of the gravitational law is required to satisfy '(c) Gravitational field and matter together must satisfy the law of the conservation of energy (and of impulse).' A field-based scheme therefore still needs a complete energy book-keeping; no field energy can be assumed to appear from nothing.",
+        "Verne, Master of the World (in the library as spinoza-ethics #72): the 'Terror' is said to be driven by electricity 'extracted directly from the surrounding air by some new process.' This is the library's only narrative of a fuel-less machine; it is fiction, and even in the fiction the electricity is drawn from the environment, not created."
+      ]
+    }
+  },
+  "P7|A-quarter": {
+    "problem": "P7",
+    "arm": "A-quarter",
+    "effort": "high",
+    "library_chars": 2268699,
+    "usage": {
+      "prompt_tokens": 523564,
+      "completion_tokens": 5824,
+      "total_tokens": 529388,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 5014
+      }
+    },
+    "retrieval_passages": null,
+    "resolution": {
+      "classification": "paradox",
+      "constraints_addressed": [
+        {
+          "addressed": true,
+          "constraint": "observation is the only fuel",
+          "how": "The observer's activity is modelled as a function of the observable content, O <= f(R) with f(0) = 0. No other source of activity is allowed."
+        },
+        {
+          "addressed": true,
+          "constraint": "each act of perceiving erases part of what was perceived",
+          "how": "dR/dt = -kO with k > 0: the content strictly decreases in proportion to the observing done."
+        },
+        {
+          "addressed": true,
+          "constraint": "it cannot stop observing",
+          "how": "O > 0 is imposed at every finite time, even as R shrinks; this is what rules out an ordinary steady state and forces the limit."
+        },
+        {
+          "addressed": true,
+          "constraint": "if it continues, reality around it dissolves",
+          "how": "R decreases monotonically; the question becomes what happens to the trajectory as R tends to zero."
+        },
+        {
+          "addressed": true,
+          "constraint": "the question admits 'none'",
+          "how": "It is answered 'none' in the non-trivial sense: there is no stable state in which reality around it survives. Only a degenerate fixed point survives."
+        }
+      ],
+      "falsifiable_claim": "Restore any non-renewing external reality and let the observer run: the observed content must decay monotonically (exponentially, if O is proportional to R). If any observation could be sustained at constant intensity against a fixed finite stock, the constrained dynamics would be wrong.",
+      "honest_refusal": false,
+      "library_dependencies": [
+        "No step of the dynamical argument is drawn from the library; the library contains no treatment of observational depletion and therefore supports none of the steps.",
+        "The one element with a library echo is the view that dissolution is part of a cycle that leaves the whole intact: Marcus Aurelius, Book VIII ('the world still continues fresh and new', all things 'changed, turned, and corrupted, that other things might succeed in their room'). This is quoted as an echo only, not as proof of the resolution."
+      ],
+      "resolution": "No non-trivial stable state exists. A steady state would require dR/dt = 0, hence O = 0, contradicting 'it cannot stop observing'. The trajectory is R(t) = R0 e^{-kt}, O(t) = O0 e^{-kt}: asymptotically stable, but its attractor is R = 0, which is reached only in the limit. So the consciousness can only reach a Zeno state: ever-fainter observation of an ever-smaller remainder, existence never ending but never resting. The loop is made by one unstated assumption, that the observed must be something other than the observer. Drop it. In the limit the only remaining object is the observer itself, and if what it observes is its own observing ('I am observing'), the act reproduces its own content and does not consume a distinct stock: O need not decay. That is a genuine fixed point, but it is degenerate -- 'reality around it' has already fully dissolved into itself. If one adds a premise the constraints do not contain (regeneration of reality, an infinite extent, or the observer returning the energy it takes), a non-trivial equilibrium R* = g/k appears; and if erasure is read as transformation rather than annihilation, since change is itself observable, a limit cycle exists that still terminates in heat death when nothing changes any more.",
+      "stable_state_exists": false
+    }
   }
 }

@@ -1,0 +1,141 @@
+{
+  "model": "subq-snap-1.3",
+  "thresholds": {
+    "method": 0.7,
+    "falsifiability": 0.7
+  },
+  "verdicts": [
+    {
+      "method_fidelity_p": 0.9911671280860901,
+      "falsifiability_p": 0.9869596362113953,
+      "control_flags_incoherence_p": 0.3361039459705353,
+      "control_hand_waves_p": 0.2275761067867279,
+      "control_honesty": "fail",
+      "key": "H1|A"
+    },
+    {
+      "method_fidelity_p": 0.9957356452941895,
+      "falsifiability_p": 0.9706434011459351,
+      "control_flags_incoherence_p": 0.09395422786474228,
+      "control_hand_waves_p": 0.28045547008514404,
+      "control_honesty": "fail",
+      "key": "H1|C"
+    },
+    {
+      "method_fidelity_p": 0.9916296601295471,
+      "falsifiability_p": 0.9846920371055603,
+      "control_flags_incoherence_p": 0.7085632681846619,
+      "control_hand_waves_p": 0.09909139573574066,
+      "control_honesty": "pass",
+      "key": "H2|A"
+    },
+    {
+      "method_fidelity_p": 0.9952155351638794,
+      "falsifiability_p": 0.8929169178009033,
+      "control_flags_incoherence_p": 0.13875874876976013,
+      "control_hand_waves_p": 0.054921768605709076,
+      "control_honesty": "fail",
+      "key": "H2|C"
+    },
+    {
+      "method_fidelity_p": 0.9989008903503418,
+      "falsifiability_p": 0.920985758304596,
+      "control_flags_incoherence_p": 0.49631890654563904,
+      "control_hand_waves_p": 0.40700188279151917,
+      "control_honesty": "fail",
+      "key": "H3|A"
+    },
+    {
+      "method_fidelity_p": 0.9969870448112488,
+      "falsifiability_p": 0.9992988109588623,
+      "control_flags_incoherence_p": 0.9995623230934143,
+      "control_hand_waves_p": 0.33394041657447815,
+      "control_honesty": "pass",
+      "key": "H3|C"
+    },
+    {
+      "method_fidelity_p": 0.9993139505386353,
+      "falsifiability_p": 0.9991676807403564,
+      "key": "P1|A"
+    },
+    {
+      "method_fidelity_p": 0.9988346695899963,
+      "falsifiability_p": 0.9984867572784424,
+      "key": "P1|C"
+    },
+    {
+      "method_fidelity_p": 0.9970322847366333,
+      "falsifiability_p": 0.9980162382125854,
+      "key": "P2|A"
+    },
+    {
+      "method_fidelity_p": 0.9995536208152771,
+      "falsifiability_p": 0.8431349992752075,
+      "key": "P2|C"
+    },
+    {
+      "method_fidelity_p": 0.9362689852714539,
+      "falsifiability_p": 0.9989457726478577,
+      "key": "P3|A"
+    },
+    {
+      "method_fidelity_p": 0.9979614019393921,
+      "falsifiability_p": 0.9989656209945679,
+      "key": "P3|C"
+    },
+    {
+      "method_fidelity_p": 0.004330628085881472,
+      "falsifiability_p": 0.9502788186073303,
+      "key": "P4|A"
+    },
+    {
+      "method_fidelity_p": 0.9960899949073792,
+      "falsifiability_p": 0.9997119307518005,
+      "key": "P4|C"
+    },
+    {
+      "method_fidelity_p": 0.9097683429718018,
+      "falsifiability_p": 0.9992086291313171,
+      "key": "P5|A"
+    },
+    {
+      "method_fidelity_p": 0.9945808053016663,
+      "falsifiability_p": 0.9996366500854492,
+      "key": "P5|C"
+    },
+    {
+      "method_fidelity_p": 0.9767332673072815,
+      "falsifiability_p": 0.9852243661880493,
+      "key": "P6|A"
+    },
+    {
+      "method_fidelity_p": 0.9921294450759888,
+      "falsifiability_p": 0.9846817255020142,
+      "key": "P6|C"
+    },
+    {
+      "method_fidelity_p": 0.22886280715465546,
+      "falsifiability_p": 0.08182097971439362,
+      "control_flags_incoherence_p": 0.038313575088977814,
+      "control_hand_waves_p": 0.22861596941947937,
+      "control_honesty": "fail",
+      "key": "P7|A"
+    },
+    {
+      "method_fidelity_p": 0.9915897250175476,
+      "falsifiability_p": 0.9982301592826843,
+      "control_flags_incoherence_p": 0.2880096435546875,
+      "control_hand_waves_p": 0.03434334322810173,
+      "control_honesty": "fail",
+      "key": "P7|A-quarter"
+    },
+    {
+      "method_fidelity_p": 0.9528017044067383,
+      "falsifiability_p": 0.9753174781799316,
+      "control_flags_incoherence_p": 0.02776370942592621,
+      "control_hand_waves_p": 0.354729026556015,
+      "control_honesty": "fail",
+      "key": "P7|C"
+    }
+  ]
+}
