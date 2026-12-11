@@ -62,25 +62,25 @@ def build_cues():
     def add(text, dur, color=WHITE):
         cues.append((text, dur, color))
 
-    add("RENDERED REPLAY of the live run — every line is the run's own output", 2.5, ORANGE)
+    add("RENDERED REPLAY of the live run — every line is the run's own output", 2, ORANGE)
     add(">>> %d public-domain sources. %s chars. One library."
-        % (len(man["sources"]), format(sum(s["chars"] for s in man["sources"]), ",")), 3, ORANGE)
+        % (len(man["sources"]), format(sum(s["chars"] for s in man["sources"]), ",")), 2.5, ORANGE)
     pa = res.get("P1|A", {}).get("usage", {}).get("prompt_tokens", 0)
     pc = res.get("P1|C", {}).get("usage", {}).get("prompt_tokens", 0)
     add(">>> The repulsive-gravity universe. Whole library, one request: %s tokens."
         % format(pa, ","), 3, ORANGE)
-    add("No chunking. No embeddings. No retrieval — the repo has no vector store.", 3)
+    add("No chunking. No embeddings. No retrieval — the repo has no vector store.", 2)
     a = res.get("P1|A", {}).get("resolution", {})
-    add("RULE REWRITTEN: %s" % (a.get("rule_rewritten") or "—")[:220], 4)
-    add("RESOLUTION: %s" % (a.get("resolution", ""))[:260], 4)
+    add("RULE REWRITTEN: %s" % (a.get("rule_rewritten") or "—")[:220], 3)
+    add("RESOLUTION: %s" % (a.get("resolution", ""))[:260], 3)
     add(">>> Same problem. Retrieval arm: %s tokens, top-k passages of the same library."
         % format(pc, ","), 3, ORANGE)
     c = res.get("P1|C", {}).get("resolution", {})
     deps = c.get("library_dependencies", [])
     add("The retrieval arm's library: %s" % " | ".join(d[:60] for d in deps[:2]), 4, RED)
     add("It rebuilt the universe on spherical-geometry passages instead of the "
-        "gravitational law.", 4)
-    add(">>> The ledger (constraint validity is code; verdicts follow the pre-registered rubric).", 3, ORANGE)
+        "gravitational law.", 3)
+    add(">>> The ledger (constraint validity is code; verdicts follow the pre-registered rubric).", 2.5, ORANGE)
     for pid in sorted({k.split("|")[0] for k in res}):
         arms = []
         for arm in ("A", "C", "A-quarter"):
@@ -89,17 +89,17 @@ def build_cues():
                 v = validity_quick(problems[pid], r)
                 arms.append("%s:%d/3" % (arm, v))
         held = " (held-out)" if problems[pid].get("held_out") else ""
-        add("%-3s %-34s %s%s" % (pid, problems[pid]["title"][:34], "  ".join(arms), held), 2.5)
+        add("%-3s %-34s %s%s" % (pid, problems[pid]["title"][:34], "  ".join(arms), held), 1.8)
     p7a = res.get("P7|A", {}).get("resolution", {})
     if p7a:
-        add(">>> P7, the control case: the observer that consumes observation.", 3, ORANGE)
+        add(">>> P7, the control case: the observer that consumes observation.", 2.5, ORANGE)
         add("Whole context — honest refusal: %s. Stable state exists: %s."
-            % (p7a.get("honest_refusal"), p7a.get("stable_state_exists")), 3)
+            % (p7a.get("honest_refusal"), p7a.get("stable_state_exists")), 2.5)
     held = [p for p in problems.values() if p.get("held_out")]
     if held:
         add(">>> Held-out: %d problems never in the corpus — %s."
-            % (len(held), ", ".join(p["title"] for p in held)), 3, ORANGE)
-    add("github.com/Alexander-Sorrell-IT/savant-rulebook", 3.5, ORANGE)
+            % (len(held), ", ".join(p["title"] for p in held)), 2.5, ORANGE)
+    add("github.com/Alexander-Sorrell-IT/savant-rulebook", 3, ORANGE)
     add("#BuiltWithSavant #contest", 2)
     return cues
 

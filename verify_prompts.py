@@ -33,6 +33,10 @@ def normalize(s):
 
 
 def main():
+    if not CORPUS.exists():
+        raise SystemExit("NOTE: %s is not in this checkout — the private corpus is "
+                        "gitignored by design. Prompt verification is a builder-side "
+                        "check; the dataset it verified is committed." % CORPUS)
     problems = json.loads((Path(__file__).parent / "dataset" / "problems.json").read_text())["problems"]
     failures = 0
     for p in problems:
