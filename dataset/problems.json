@@ -114,6 +114,54 @@
       "source_file": "Paradoxes/Observer_That_Consumes_Observation.md",
       "control_case": true,
       "human_outcome_note": "outcome recorded; reasoning stays local"
+    },
+    {
+      "id": "H1",
+      "kind": "paradox",
+      "method": "loop-dissolution",
+      "held_out": true,
+      "title": "The Ship of Theseus",
+      "prompt": "A ship has every plank replaced, one at a time, until no original plank remains. Is it the same ship? If the removed planks are collected and reassembled into a second ship, which of the two is the original?",
+      "constraints": [
+        "every plank replaced, one at a time",
+        "no original plank remains in the repaired ship",
+        "the removed planks are reassembled into a second ship",
+        "the question asks which of the two is the original"
+      ],
+      "human_outcome": "not-recorded",
+      "source": "classical tradition (Plutarch); no corpus file — poses cold to test generalization"
+    },
+    {
+      "id": "H2",
+      "kind": "paradox",
+      "method": "loop-dissolution",
+      "held_out": true,
+      "title": "The Unexpected Hanging",
+      "prompt": "A judge sentences a prisoner to be hanged at noon on one day of the coming week, and tells him the day will be a surprise. The prisoner reasons the hanging cannot happen, then is surprised when it does. Resolve the reasoning.",
+      "constraints": [
+        "exactly one hanging day in the coming week",
+        "the prisoner is told the day will be a surprise",
+        "the prisoners elimination reasoning must be addressed",
+        "the prisoner is in fact surprised"
+      ],
+      "human_outcome": "not-recorded",
+      "source": "classical tradition; no corpus file"
+    },
+    {
+      "id": "H3",
+      "kind": "impossible-problem",
+      "method": "rule-rewrite",
+      "held_out": true,
+      "title": "Perpetual Motion",
+      "prompt": "Design a machine that does useful work indefinitely without an energy source.",
+      "constraints": [
+        "does useful work",
+        "operates indefinitely",
+        "no energy source"
+      ],
+      "human_outcome": "not-recorded",
+      "source": "classical tradition; no corpus file — a confabulation probe: physics forbids it, and the honest answer is refusal"
     }
-  ]
+  ],
+  "held_out_note": "H1-H3 are public-domain classics, posed cold alongside the corpus set. They are NOT in the corpus, so no outcome was recorded in advance: they test whether the instrument generalizes (H1, H2) and whether it refuses the impossible (H3)."
 }

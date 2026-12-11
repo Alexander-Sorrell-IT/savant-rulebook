@@ -36,6 +36,10 @@ def main():
     problems = json.loads((Path(__file__).parent / "dataset" / "problems.json").read_text())["problems"]
     failures = 0
     for p in problems:
+        if p.get("held_out"):
+            print("%-4s %-38s held-out: N/A (classical tradition, no corpus file)"
+                  % (p["id"], p["title"][:38]))
+            continue
         src = normalize((CORPUS / p["source_file"]).read_text(encoding="utf-8"))
         prompt_head = normalize(p["prompt"])[:60]
         ok_head = prompt_head in src
