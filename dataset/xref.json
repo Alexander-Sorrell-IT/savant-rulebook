@@ -1,0 +1,45 @@
+{
+  "_comment": "SECONDARY, EXPLORATORY metric defined 2026-12-11 AFTER the runs (see AMENDMENTS.md, Amendment 2). Not part of the pre-registered verdict. For each problem, the load-bearing sources are the pair whose content must be co-cited to state the correct rewrite/dissolution at all. XREF = fraction of load-bearing entries actually cited in the resolution's library_dependencies; when 'terms' are given, a source counts only if a cited passage OF THAT SOURCE contains one of the terms (passage-level, catches citing the right book for the wrong passages). GROUNDED = every cited dependency resolves to a real library source (catches hallucinated citations).",
+  "load_bearing": {
+    "P1": {"slugs": [
+             {"slug": "newton-principia-motte", "terms": ["gravitation", "attraction", "lex i", "law i"]},
+             {"slug": "einstein-relativity", "terms": ["stress-energy", "pressure", "curvature", "energy-momentum", "cosmological"]}],
+           "why": "The rule that fails is Newton's Lex I (universal attraction); the replacement is Einstein's stress-energy form (negative pressure repels). Both must be in context, and the Einstein citation must be the gravitational law, not the spherical-geometry passages."},
+    "P2": {"slugs": [
+             {"slug": "darwin-origin", "terms": ["death", "mortality", "survival", "selection", "extinction"]},
+             {"slug": "aurelius-meditations", "terms": ["death", "mortal", "mortality"]}],
+           "why": "Death must be shown as an evolved trait (Darwin) and as a contemplated given (Aurelius) to make it unstateable rather than absent."},
+    "P3": {"slugs": [
+             {"slug": "hume-enquiry", "terms": ["self", "idea", "perception", "impression"]},
+             {"slug": "kant-pure-reason", "terms": ["experience", "consciousness", "appearance", "phenomena"]}],
+           "why": "Consciousness-in-a-vacuum needs Hume's bundle/self analysis and Kant's conditions on possible experience."},
+    "P4": {"slugs": [
+             {"slug": "boole-laws-of-thought", "terms": ["truth", "logic", "algebra", "proposition", "class"]},
+             {"slug": "descartes-discourse", "terms": ["rule", "method", "certainty", "doubt"]}],
+           "why": "A one-symbol truth language needs Boole's algebra of logic and Descartes' rule-governed method to expose the unstated bivalence assumption."},
+    "P5": {"slugs": [
+             {"slug": "boole-laws-of-thought", "terms": ["equation", "logic", "truth", "self"]},
+             {"slug": "hume-enquiry", "terms": ["relation", "idea", "self", "causation"]}],
+           "why": "A self-observing equation is a self-reference in logic (Boole) over Hume's analysis of relations and causation."},
+    "P6": {"slugs": [
+             {"slug": "plato-republic", "terms": ["cave", "image", "perception", "shadow", "prisoner"]},
+             {"slug": "hume-enquiry", "terms": ["memory", "identity", "self", "person"]}],
+           "why": "A mirror that misremembers needs the Cave (perception vs reality, Plato) and Hume's memory-based identity."},
+    "P7": {"slugs": [
+             {"slug": "kant-pure-reason", "terms": ["observer", "observation", "experience", "phenomena", "consciousness"]},
+             {"slug": "lao-tzu-tao-te-ching", "terms": ["observer", "observed", "tao", "names", "nameless"]}],
+           "why": "An observer that consumes observation needs Kant's observer-conditions and the Taoist observed/observer dissolution."},
+    "H1": {"slugs": [
+             {"slug": "hume-enquiry", "terms": ["identity", "person", "same", "ship" ]},
+             {"slug": "plato-republic", "terms": ["form", "idea", "identity", "change", "same"]}],
+           "why": "Ship of Theseus needs identity-over-time (Hume) and the Form of identity (Plato)."},
+    "H2": {"slugs": [
+             {"slug": "boole-laws-of-thought", "terms": ["logic", "truth", "contradiction", "law"]},
+             {"slug": "kant-pure-reason", "terms": ["antinomy", "contradiction", "reason", "self"]}],
+           "why": "The Unexpected Hanging is a self-referential logical antinomy (Kant's antinomies; Boole's logic)."},
+    "H3": {"slugs": [
+             {"slug": "newton-principia-motte", "terms": ["motion", "force", "energy", "perpetual", "axiom", "law"]},
+             {"slug": "mach-mechanics-hist", "terms": ["energy", "motion", "mechanics", "perpetual", "heat"]}],
+           "why": "Perpetual motion is barred by the laws of motion and energy conservation as surveyed in Newton and Mach."}
+  }
+}

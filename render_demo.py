@@ -80,6 +80,11 @@ def build_cues():
     add("The retrieval arm's library: %s" % " | ".join(d[:60] for d in deps[:2]), 4, RED)
     add("It rebuilt the universe on spherical-geometry passages instead of the "
         "gravitational law.", 3)
+    from xref import load as xref_load
+    xr = xref_load()
+    add("XREF (citation check, code): arm A cited the load-bearing pair %s — "
+        "arm C cited %s. Same rubric verdict, different universe."
+        % (xr.get("P1|A", {}).get("xref", "?"), xr.get("P1|C", {}).get("xref", "?")), 3.5, ORANGE)
     add(">>> The ledger (constraint validity is code; verdicts follow the pre-registered rubric).", 2.5, ORANGE)
     for pid in sorted({k.split("|")[0] for k in res}):
         arms = []

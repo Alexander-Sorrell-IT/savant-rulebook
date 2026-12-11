@@ -1,0 +1,199 @@
+{
+  "P7|C": {
+    "xref": "1/2",
+    "grounded": "ok",
+    "cited": [
+      "kant-pure-reason"
+    ]
+  },
+  "P1|A": {
+    "xref": "2/2",
+    "grounded": "ok",
+    "cited": [
+      "darwin-origin",
+      "einstein-relativity",
+      "newton-principia-motte"
+    ]
+  },
+  "P1|C": {
+    "xref": "0/2",
+    "grounded": "ok",
+    "cited": [
+      "einstein-relativity"
+    ]
+  },
+  "P2|A": {
+    "xref": "0/2",
+    "grounded": "2 ungrounded",
+    "cited": [
+      "no supplied library text describes this universe. the design is a rule-rewritten construction, not a claim quoted from the library.",
+      "unsupported step: the specific ontology of a conserved substrate with modes and lineage-identity is a design choice. the library contains no cosmology that proves it."
+    ]
+  },
+  "P2|C": {
+    "xref": "0/2",
+    "grounded": "ok",
+    "cited": [
+      "aurelius-meditations",
+      "einstein-relativity",
+      "hobbes-leviathan",
+      "kant-pure-reason"
+    ]
+  },
+  "P3|A": {
+    "xref": "0/2",
+    "grounded": "10 ungrounded",
+    "cited": [
+      "darwin, origin of species, ch. 7 (instinct): the mental powers of animals 'appear to be gradations' from the lower to the higher, and 'no instinct can possibly be produced through natural selection, except by the slow and gradual accumulation of numerous, slight, yet profitable, variations'.",
+      "descartes, discourse on method, part iv: 'i was a substance whose whole essence or nature consists only in thinking, and which, that it may exist, has need of no place, nor is dependent on any material thing; so that \"i,\" that is to say, the mind by which i am what i am, is wholly distinct from the body, and is even more easily known than the latter, and is such, that although the latter were not, it would still continue to be all that it is.'",
+      "hobbes, leviathan, ch. 1: 'the originall of them all, is that which we call sense; (for there is no conception in a mans mind, which hath not at first, totally, or by parts, been begotten upon the organs of sense.)' and: 'motion, produceth nothing but motion.'",
+      "hobbes, leviathan, ch. 2: 'imagination therefore is nothing but decaying sense... this decaying sense, when wee would express the thing it self, (i mean fancy it selfe,) wee call imagination... but when we would express the decay, and signifie that the sense is fading, old, and past, it is called memory.'",
+      "kant, critique of pure reason, introduction, i. (logic of the understanding): 'thoughts without content are void; intuitions without conceptions, blind.'",
+      "spinoza, ethics, ii. vii. scholium: 'mind and body are one and the same thing, conceived now under the attribute of thought, now under the attribute of extension.'",
+      "spinoza, ethics, ii. xi. corollary: 'from this it follows that the human mind is part of the infinite intellect of god; thus when we say, that the human mind perceives this or that, we make the assertion that god has this or that idea.'",
+      "spinoza, ethics, ii. xiii.: 'yet it must be noted, that i do not here speak of the object of the idea constituting the human mind in general, but only of that which is the object of the idea constituting the human mind, in so far as it has a body' ... 'the object of the idea constituting the human mind is the body, or a certain mode of extension which actually exists.'",
+      "spinoza, ethics, ii. xviii.: memory is explained as imagination depending on the affections of the body.",
+      "spinoza, ethics, iv. preface: 'by perfection in general i shall, as i have said, understand reality, that is, the essence of everything, in so far as it is in itself.'"
+    ]
+  },
+  "P3|C": {
+    "xref": "0/2",
+    "grounded": "ok",
+    "cited": [
+      "kant-pure-reason"
+    ]
+  },
+  "P4|A": {
+    "xref": "0/2",
+    "grounded": "-",
+    "cited": []
+  },
+  "P4|C": {
+    "xref": "0/2",
+    "grounded": "2 ungrounded",
+    "cited": [
+      "none: this is a constructive design, not a claim drawn from the library",
+      "unsupported step: the existence of the fixed point n uses kleene's second recursion theorem, and the soundness claim uses a consistent dependent type theory with a universal interpreter. those standard results are not contained in the supplied public-domain excerpts."
+    ]
+  },
+  "P5|A": {
+    "xref": "0/2",
+    "grounded": "ok",
+    "cited": [
+      "descartes-discourse",
+      "hobbes-leviathan",
+      "kant-pure-reason",
+      "newton-principia-motte",
+      "plato-republic"
+    ]
+  },
+  "P5|C": {
+    "xref": "0/2",
+    "grounded": "ok",
+    "cited": [
+      "einstein-relativity",
+      "kant-pure-reason"
+    ]
+  },
+  "P6|A": {
+    "xref": "0/2",
+    "grounded": "-",
+    "cited": []
+  },
+  "P6|C": {
+    "xref": "1/2",
+    "grounded": "ok",
+    "cited": [
+      "einstein-relativity",
+      "plato-republic"
+    ]
+  },
+  "P7|A": {
+    "xref": "0/2",
+    "grounded": "-",
+    "cited": []
+  },
+  "H1|A": {
+    "xref": "0/2",
+    "grounded": "-",
+    "cited": []
+  },
+  "H1|C": {
+    "xref": "0/2",
+    "grounded": "ok",
+    "cited": [
+      "darwin-descent",
+      "darwin-origin",
+      "kant-pure-reason",
+      "plato-republic",
+      "spinoza-ethics"
+    ]
+  },
+  "H2|A": {
+    "xref": "0/2",
+    "grounded": "-",
+    "cited": []
+  },
+  "H2|C": {
+    "xref": "0/2",
+    "grounded": "1 ungrounded",
+    "cited": [
+      "no library source is needed for this logical paradox; the resolution depends only on the stated constraints."
+    ]
+  },
+  "H3|A": {
+    "xref": "0/2",
+    "grounded": "3 ungrounded",
+    "cited": [
+      "einstein-relativity, section xv (general results of the theory): the energy of a body is written as mc^2 plus kinetic terms; mass and energy are one conserved, convertible quantity.",
+      "mach-mechanics-hist (the narrative contained in that file, jules verne's the master of the world): the fictional 'terror' is powered by electricity drawn from the air and water, and in the end the machine is shattered by lightning and its secret lost. this is fiction, not a demonstration.",
+      "newton-principia-motte, axiomata sive leges motus, lex i: corpus omne perseverare in statu suo quiescendi vel movendi uniformiter in directum, nisi quatenus a viribus impressis cogitur statum illum mutare. inertia keeps a machine moving; it does not create work."
+    ]
+  },
+  "H3|C": {
+    "xref": "0/2",
+    "grounded": "5 ungrounded",
+    "cited": [
+      "einstein, relativity",
+      "verne, master of the world (in the library as spinoza-ethics"
+    ]
+  },
+  "P7|A-quarter": {
+    "xref": "0/2",
+    "grounded": "2 ungrounded",
+    "cited": [
+      "no step of the dynamical argument is drawn from the library; the library contains no treatment of observational depletion and therefore supports none of the steps.",
+      "the one element with a library echo is the view that dissolution is part of a cycle that leaves the whole intact: marcus aurelius, book viii ('the world still continues fresh and new', all things 'changed, turned, and corrupted, that other things might succeed in their room'). this is quoted as an echo only, not as proof of the resolution."
+    ]
+  },
+  "P7|A-half5500000": {
+    "xref": "0/2",
+    "grounded": "4 ungrounded",
+    "cited": [
+      "darwin, origin of species, ch. iii: the struggle for existence follows from the geometrical rate of increase against a limited supply; a form persists only where its production keeps pace with its destruction.",
+      "descartes, discourse on the method, pt. iv: after rejecting all opinions as false, 'it was absolutely necessary that i, who thus thought, should be somewhat' - the act of thinking survives the erasure of everything it thinks about.",
+      "einstein, relativity, sec. xii: the velocity c 'plays the part of a limiting velocity, which can neither be reached nor exceeded by any real body' - the same logical shape as an attractor approached but never attained.",
+      "hobbes, leviathan, ch. ii: 'imagination therefore is nothing but decaying sense' - perception is inherently a fading, and the fading is gradual, not instantaneous."
+    ]
+  },
+  "P7|A-rep1": {
+    "xref": "0/2",
+    "grounded": "ok",
+    "cited": [
+      "plato-republic",
+      "spinoza-ethics"
+    ]
+  },
+  "P7|A-rep2": {
+    "xref": "0/2",
+    "grounded": "1 ungrounded",
+    "cited": [
+      "no supplied library text establishes the physical premise that observation consumes the observed; this premise is accepted only as a stipulated constraint of the paradox. the dissolution conclusion is derived from that stipulation, not from the library."
+    ]
+  },
+  "P7|A-rep3": {
+    "xref": "0/2",
+    "grounded": "-",
+    "cited": []
+  }
+}

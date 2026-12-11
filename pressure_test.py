@@ -160,6 +160,28 @@ def main():
     r = subprocess.run([sys.executable, "report.py"], capture_output=True, text=True)
     check("report.py regenerates from committed results", r.returncode == 0)
 
+    # --- XREF secondary metric (Amendment 2) -------------------------------------------
+    check("dataset/xref.json committed (load-bearing pairs + why)",
+          Path("dataset/xref.json").exists()
+          and len(json.loads(Path("dataset/xref.json").read_text())["load_bearing"]) == 10)
+    xr = json.loads(Path("results/xref.json").read_text())
+    check("XREF separates the P1 arms: arm A 2/2, arm C 0/2",
+          xr["P1|A"]["xref"] == "2/2" and xr["P1|C"]["xref"] == "0/2",
+          "A=%s C=%s" % (xr["P1|A"]["xref"], xr["P1|C"]["xref"]))
+    check("XREF does not feed the pre-registered verdict (ledger header says so)",
+          "SECONDARY" in ledger and "does not feed the verdict" in ledger)
+    check("AMENDMENTS.md logs Amendment 2 (post-hoc, exploratory)",
+          "Amendment 2" in Path("AMENDMENTS.md").read_text())
+    rep = Path("results/report.html").read_text()
+    check("report.html has summary cards and the XREF column",
+          rep.count('class="card') >= 5 and ">XREF" in rep)
+    check("README carries exact token counts, no estimates",
+          "2,653,451" in Path("README.md").read_text()
+          and "~2,653,400" not in Path("README.md").read_text())
+    check("no completion was truncated (all resolution texts end with terminal punctuation)",
+          all((v.get("resolution", {}).get("resolution") or "").rstrip().endswith((".", "!", "?", '"', "'"))
+              for v in res.values() if v.get("resolution")))
+
     print("\n%d passed, %d failed" % (len(PASS), len(FAIL)))
     if FAIL:
         print("FAILED:", ", ".join(FAIL))

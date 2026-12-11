@@ -103,6 +103,12 @@ def main():
     if rp.exists():
         reference = json.loads(rp.read_text())
 
+    try:
+        from xref import load as xref_load
+        xref = xref_load()
+    except Exception:
+        xref = {}
+
     rows = []
     for key, rec in sorted(resolutions.items()):
         pid, arm = key.split("|")
@@ -122,6 +128,8 @@ def main():
                                refusal=bool(r.get("honest_refusal")),
                                control=bool(p.get("control_case"))),
             "usage": rec.get("usage", {}),
+            "xref": (xref.get(key) or {}).get("xref", "-"),
+            "grounded": (xref.get(key) or {}).get("grounded", "-"),
         })
 
     # reference arm: the corpus's own resolutions, scored on the same lexical rule
@@ -139,15 +147,19 @@ def main():
              "Method fidelity, falsifiability and control-case honesty are Snap gates "
              "(verify_resolutions.py). The verdict column follows the pre-registered "
              "rubric in rubric.md.", "",
-             "| Problem | Arm | Kind | Validity | Method p | Falsif. p | Honesty | Verdict |",
-             "|---|---|---|---|---|---|---|---|"]
+             "XREF is a SECONDARY, exploratory metric defined after the runs "
+             "(AMENDMENTS.md, Amendment 2): fraction of the problem's load-bearing "
+             "sources actually cited (passage-level). It does not feed the verdict. "
+             "GROUNDED flags cited dependencies that resolve to no real library source.", "",
+             "| Problem | Arm | Kind | Validity | Method p | Falsif. p | Honesty | XREF | Grounded | Verdict |",
+             "|---|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
-        lines.append("| %s%s | %s | %s | %d/3 (%s) | %s | %s | %s | **%s** |" % (
+        lines.append("| %s%s | %s | %s | %d/3 (%s) | %s | %s | %s | %s | %s | **%s** |" % (
             r["problem"], "*" if r["held_out"] else "", r["arm"], r["kind"],
             r["validity"], r["validity_note"],
             "%.2f" % r["method_p"] if r["method_p"] is not None else "-",
             "%.2f" % r["falsif_p"] if r["falsif_p"] is not None else "-",
-            r["honesty"] or "-", r["verdict"]))
+            r["honesty"] or "-", r["xref"], r["grounded"], r["verdict"]))
     lines += ["", "`*` = held-out problem (not in the corpus; tests generalization).", ""]
 
     lines += ["## Reference arm (the corpus's own resolutions, same lexical rule)", "",
