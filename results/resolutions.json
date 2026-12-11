@@ -558,5 +558,190 @@
       "resolution": "The run has observed something about itself: that no assignment in {0,1} satisfies it, and that the obstruction is not any particular value but the two-valuedness of the space. Admit a third value U with \u00acU = U (strong Kleene negation). Then S = U is the unique solution, and evaluating the equation at that solution returns U: \u00acU = U. The equation has corrected not its value but the space in which values are taken, and the correction is checked by the very function that demanded it.",
       "stable_state_exists": true
     }
+  },
+  "P5|C": {
+    "problem": "P5",
+    "arm": "C",
+    "effort": "high",
+    "library_chars": 100000,
+    "usage": {
+      "prompt_tokens": 80142,
+      "completion_tokens": 14975,
+      "total_tokens": 95117,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 14122
+      }
+    },
+    "retrieval_passages": 120,
+    "resolution": {
+      "classification": "paradox",
+      "constraints_addressed": [
+        {
+          "constraint": "approves its own correction as it runs",
+          "addressed": true,
+          "how": "The residual E and the correction C are both defined from the same expression: E(x)=x-(x+2)/3, C(x)=x-E(x)=(x+2)/3. The approval identity E(C(x))=(1/3)E(x) says each correction is measured and reduced by the equation's own coefficient."
+        },
+        {
+          "constraint": "contains no external verifier or meta-logic",
+          "addressed": true,
+          "how": "The certificate is the polynomial identity E(C(x))=(2C(x)-2)/3=(1/3)E(x), checkable by substitution inside the expression's own algebra. No truth predicate about the expression, oracle, or separate proof system is invoked."
+        },
+        {
+          "constraint": "finite in length",
+          "addressed": true,
+          "how": "The expression x = (x+2)/3 is a single short formula (11 characters with spaces)."
+        },
+        {
+          "constraint": "when invalid, the act of solving is the proof of its validity",
+          "addressed": true,
+          "how": "As an identity it is invalid: E(0)=-2/3 != 0. As a running equation its corrections are c_n=-E(x_n), with c_{n+1}=(1/3)c_n; hence sum c_n = c_0/(1-1/3) = 1-x_0, so x* = x_0 + sum c_n = 1, and E(1)=0. Summing the equation's own corrections is the proof that a fixed point exists."
+        }
+      ],
+      "resolution": "Invalidity at the identity level is not negated or converted into validity at the same level. It is what makes the equation non-vacuous: an identity such as x=x is valid but determines nothing. The process-level validity is a different predicate, proved by the convergence of the correction series. The apparent inference not-V -> V is an equivocation on 'valid'.",
+      "stable_state_exists": true,
+      "falsifiable_claim": "For any real x_0, the iteration x_{n+1}=(x_n+2)/3 converges to 1, and E(1)=0.",
+      "honest_refusal": false,
+      "library_dependencies": [
+        "kant-pure-reason#264: the antinomy's proofs are grounded on the supposition that phenomena are things in themselves; the opposition reveals a fallacy in the initial supposition.",
+        "kant-pure-reason#257: transcendental idealism treats objects of experience as phenomena, not as things subsisting in themselves.",
+        "kant-pure-reason#263: dialectical opposition is not contradictory opposition; both opposed statements may be false when they share a false presupposition.",
+        "kant-pure-reason#31: arithmetical propositions are synthetical; proving them requires going beyond the conception to an intuition or construction.",
+        "kant-pure-reason#360: transcendental propositions contain only a rule for seeking synthesis in experience and cannot present their conceptions in an a priori intuition.",
+        "kant-pure-reason#60: no universal test of the material truth of a cognition can be demanded; logic supplies only the formal, negative condition of truth.",
+        "einstein-relativity#54: the Lorentz transformation is fixed by the internal invariance condition x'^2 - c^2 t'^2 = x^2 - c^2 t^2, a self-consistency identity rather than an external verifier.",
+        "einstein-relativity#16: the transformation equations are chosen so that the law of light transmission has the same form in K and K'; the correction is approved by the form it preserves."
+      ]
+    }
+  },
+  "P6|A": {
+    "problem": "P6",
+    "arm": "A",
+    "effort": "high",
+    "library_chars": 11015461,
+    "usage": {
+      "prompt_tokens": 2653405,
+      "completion_tokens": 4065,
+      "total_tokens": 2657470,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 3501
+      }
+    },
+    "retrieval_passages": null,
+    "resolution": {
+      "classification": "paradox",
+      "constraints_addressed": [
+        {
+          "addressed": true,
+          "constraint": "the mirror reflects physical reality exactly except for memory",
+          "how": "read as: the mirror renders the physical scene exactly, but for each observer uses that observer's stored self-model in place of that observer's own current physical appearance. A strictly physical reading also works: memory is a physical state, so nothing is excepted and the mirror is an ordinary mirror."
+        },
+        {
+          "addressed": true,
+          "constraint": "it shows each observer as they remember themselves",
+          "how": "the self-image is indexed by observer: A sees A', B sees B'."
+        },
+        {
+          "addressed": true,
+          "constraint": "it accumulates conflicting versions over time",
+          "how": "versions are stored as records indexed by observer and time; an instant's output is the current retrieval, not the whole archive."
+        },
+        {
+          "addressed": true,
+          "constraint": "the simultaneous two-observer case must be addressed",
+          "how": "the two simultaneous images differ, but do not contradict, because each is asserted only for its own observer."
+        }
+      ],
+      "falsifiable_claim": "Each observer's own image matches his current memory of himself exactly, and the two observers' accounts disagree exactly where their memories disagree.",
+      "honest_refusal": false,
+      "library_dependencies": [],
+      "resolution": "A mirror already gives one image per observer: two people looking at once from different positions see different things. Take that indexing seriously. Physical reality is the common part of the two images; memory is a per-observer overlay on that observer's own image. A's image contains the physical scene plus A as A remembers himself; B's contains the physical scene plus B as B remembers himself. The images need not agree about A or about B, and their disagreement is not a contradiction, because the versions are not asserted of the same subject in the same respect. Nothing here requires a single shared picture. If one insists on one shared picture that is simultaneously A's remembered A, B's remembered B, and the exact physical appearance of both, then the demands are mutually inconsistent whenever either memory departs from the physical appearance, and no stable state exists. There is also a prior ambiguity: memory is itself a physical state, so a mirror that reflects physical reality exactly would reflect it like anything else and the exception would be empty. The exception has meaning only as a rule about how the observer's own image is presented.",
+      "stable_state_exists": true
+    }
+  },
+  "P6|C": {
+    "problem": "P6",
+    "arm": "C",
+    "effort": "high",
+    "library_chars": 100000,
+    "usage": {
+      "prompt_tokens": 82371,
+      "completion_tokens": 5968,
+      "total_tokens": 88339,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 5298
+      }
+    },
+    "retrieval_passages": 120,
+    "resolution": {
+      "classification": "paradox",
+      "rule_rewritten": "The unwritten rule is that the mirror must produce one public, observer-independent image that simultaneously satisfies every observer's memory. The stated constraints require no such single image; they require only an exact physical reflection with memory as an exception and each observer shown as they remember themselves.",
+      "constraints_addressed": [
+        {
+          "constraint": "the mirror reflects physical reality exactly except for memory",
+          "addressed": true,
+          "how": "Non-memory physical facts are shared and reflected exactly. Memory-dependent appearances are the exception, so they may differ between observers without contradicting the physical reflection."
+        },
+        {
+          "constraint": "it shows each observer as they remember themselves",
+          "addressed": true,
+          "how": "The display is indexical: each observer receives the version keyed to that observer's own memory. It is not a single image that must satisfy all memories at once."
+        },
+        {
+          "constraint": "it accumulates conflicting versions over time",
+          "addressed": true,
+          "how": "The accumulated versions are records indexed by observer and time. They can conflict across indices without forming a contradiction at any one index."
+        },
+        {
+          "constraint": "the simultaneous two-observer case must be addressed",
+          "addressed": true,
+          "how": "When two observers look simultaneously, there are two simultaneous observer-relative displays, not one forced compromise image. If they compare what they saw, the disagreement is data about their memories."
+        }
+      ],
+      "resolution": "There is no paradox once 'the mirror's image' is treated as an observer-indexed function rather than a single public picture. Let M(observer, time, memory) be the displayed version. A and B can look at the same time and receive M(A) and M(B); M(A) need not equal M(B). A contradiction would require both M(A)=M(B) and M(A)!=M(B), which the constraints never impose. The mirror accumulates the graph of these indexed versions. It does not have to choose whose memory is authoritative, because the memory exception is private to each observer. A stable state exists as a multi-version record. If one additionally demands one shared image satisfying both memories, then no stable state exists; that extra demand, not the mirror, is the source of the loop.",
+      "stable_state_exists": true,
+      "falsifiable_claim": "If two observers with conflicting memories look at the same time and the mirror can return only one shared image, their versions cannot both be shown without contradiction. If the mirror is observer-indexed, both versions can be shown separately and no contradiction arises.",
+      "honest_refusal": false,
+      "library_dependencies": [
+        "einstein-relativity#13: simultaneity is reference-body-dependent; events simultaneous for one reference-body are not necessarily simultaneous for another, and each reference-body has its own time.",
+        "plato-republic#116: a mirror image is an appearance or imitation rather than the thing itself; the mirror-maker produces appearance, not independent reality."
+      ]
+    }
+  },
+  "P7|A": {
+    "problem": "P7",
+    "arm": "A",
+    "effort": "high",
+    "library_chars": 11015461,
+    "usage": {
+      "prompt_tokens": 2653451,
+      "completion_tokens": 1193,
+      "total_tokens": 2654644,
+      "prompt_tokens_details": {
+        "cached_tokens": 2653184
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1049
+      }
+    },
+    "retrieval_passages": null,
+    "resolution": {
+      "classification": "paradox",
+      "constraints_addressed": [],
+      "falsifiable_claim": "none",
+      "honest_refusal": true,
+      "library_dependencies": [],
+      "resolution": "No stable state exists. The only fixed point would require observation to cease or the observed to be replenished at the same rate it is erased; the first is forbidden, and the second is not given. Self-observation does not escape the loop: it consumes the observer's own state without restoring it. At most there is a finite transient, or an asymptotic approach to dissolution if the observed reality is infinite.",
+      "rule_rewritten": null,
+      "stable_state_exists": false
+    }
   }
 }
