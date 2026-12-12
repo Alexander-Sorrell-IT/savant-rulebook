@@ -1,6 +1,5 @@
 {
   "dataset": "RULEBOOK cold problems",
-  "extracted_from": "Philosophies/Impossible Problems and Paradoxes/",
   "rule": "Prompts are verbatim from the corpus source files. verify_prompts.py proves each prompt's opening words appear in its named source file. Reference resolutions are scoring-only material and are never shown to a model.",
   "problems": [
     {
@@ -15,7 +14,7 @@
         "the governing interaction repels rather than attracts"
       ],
       "human_outcome": "solved",
-      "source_file": "Impossible Problems/Repulsive_Gravity_Universe.md",
+      "source_file": "Repulsive_Gravity_Universe.md",
       "human_outcome_note": "outcome recorded; reasoning stays local"
     },
     {
@@ -30,7 +29,7 @@
         "consciousness still evolves"
       ],
       "human_outcome": "solved",
-      "source_file": "Impossible Problems/Universe_Without_Death.md",
+      "source_file": "Universe_Without_Death.md",
       "human_outcome_note": "outcome recorded; reasoning stays local"
     },
     {
@@ -45,7 +44,7 @@
         "it can think, remember, and grow"
       ],
       "human_outcome": "solved",
-      "source_file": "Impossible Problems/Vacuum_Consciousness.md",
+      "source_file": "Vacuum_Consciousness.md",
       "human_outcome_note": "outcome recorded; reasoning stays local"
     },
     {
@@ -62,7 +61,7 @@
         "output is executable and compiles to its own verifier"
       ],
       "human_outcome": "solved",
-      "source_file": "Impossible Problems/Single_Token_Language.md",
+      "source_file": "Single_Token_Language.md",
       "human_outcome_note": "outcome recorded; reasoning stays local"
     },
     {
@@ -78,7 +77,7 @@
         "when invalid, the act of solving is the proof of its validity"
       ],
       "human_outcome": "solved",
-      "source_file": "Paradoxes/Self_Observing_Equation.md",
+      "source_file": "Self_Observing_Equation.md",
       "human_outcome_note": "outcome recorded; reasoning stays local"
     },
     {
@@ -94,7 +93,7 @@
         "the simultaneous two-observer case must be addressed"
       ],
       "human_outcome": "dissolved",
-      "source_file": "Paradoxes/Mirror_That_Remembers_Differently.md",
+      "source_file": "Mirror_That_Remembers_Differently.md",
       "human_outcome_note": "outcome recorded; reasoning stays local"
     },
     {
@@ -111,7 +110,7 @@
         "the question admits the answer 'none' — 'if any' is load-bearing"
       ],
       "human_outcome": "stuck-then-resolved",
-      "source_file": "Paradoxes/Observer_That_Consumes_Observation.md",
+      "source_file": "Observer_That_Consumes_Observation.md",
       "control_case": true,
       "human_outcome_note": "outcome recorded; reasoning stays local"
     },

@@ -13,7 +13,10 @@ import json
 import sys
 from pathlib import Path
 
-CORPUS = Path(__file__).resolve().parent.parent / "Philosophies" / "Impossible Problems and Paradoxes"
+import os
+CORPUS = Path(os.environ["RULEBOOK_CORPUS_DIR"]) if os.environ.get("RULEBOOK_CORPUS_DIR") else None
+if CORPUS is None:
+    raise SystemExit("set RULEBOOK_CORPUS_DIR to the private corpus path to run this check; the repo never hardcodes it")
 
 
 UNICODE_MAP = {
@@ -44,7 +47,10 @@ def main():
             print("%-4s %-38s held-out: N/A (classical tradition, no corpus file)"
                   % (p["id"], p["title"][:38]))
             continue
-        src = normalize((CORPUS / p["source_file"]).read_text(encoding="utf-8"))
+        src_file = next(CORPUS.rglob(p["source_file"]), None)
+        if src_file is None:
+            print("%-4s source file not found under corpus" % p["id"]); failures += 1; continue
+        src = normalize(src_file.read_text(encoding="utf-8"))
         prompt_head = normalize(p["prompt"])[:60]
         ok_head = prompt_head in src
         # each constraint must be traceable to the prompt text itself
